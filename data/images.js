@@ -278,5 +278,197 @@ window.IMAGES={
   "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg",
   "https://creativecommons.org/licenses/by/2.0",
   "Dongdaemun Design Plaza at night, Seoul, Korea.jpg"
+ ],
+ "hotong1": [
+  "弘大入口站 9 号口 · 旧照",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Hongik-university-station-entrance-9-20181121-083316.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Hongik-university-station-entrance-9-20181121-083316.jpg"
+ ],
+ "hotong6": [
+  "弘大入口站 · 机场铁路站台",
+  "R151trains",
+  "CC0",
+  "https://commons.wikimedia.org/wiki/File:AREX_Hongik_University_Station_platform.jpg",
+  "https://creativecommons.org/publicdomain/zero/1.0/",
+  "AREX Hongik University Station platform.jpg"
+ ],
+ "suin3": [
+  "狎鸥亭罗德奥站 · K212",
+  "분당선M",
+  "CC BY-SA 3.0",
+  "https://commons.wikimedia.org/wiki/File:Q46073_Apgujeongrodeo_A01.jpg",
+  "https://creativecommons.org/licenses/by-sa/3.0",
+  "Q46073 Apgujeongrodeo A01.jpg"
+ ],
+ "suin5": [
+  "狎鸥亭罗德奥站 · 出站指引旧照",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Korail-Bundang-line-K212-Apgujeongrodeo-station-platform-20181123-115814.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Korail-Bundang-line-K212-Apgujeongrodeo-station-platform-20181123-115814.jpg"
+ ],
+ "sele3": [
+  "宣靖陵站 · 水仁盆唐线站台旧照",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Korail-Bundang-line-K214-Seonjeongneung-station-platform-20181124-103718.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Korail-Bundang-line-K214-Seonjeongneung-station-platform-20181124-103718.jpg"
+ ],
+ "gmst6": [
+  "金浦机场站 · 5 号线站牌示例",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Seoul-metro-512-Gimpo-international-airport-station-sign-20180914-170332.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Seoul-metro-512-Gimpo-international-airport-station-sign-20180914-170332.jpg"
+ ],
+ "gmst1": [
+  "金浦机场站 · 便利店旧照",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:7-Eleven_store_S-Gimpo-airport-station_shop_20180913_165306.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "7-Eleven store S-Gimpo-airport-station shop 20180913 165306.jpg"
+ ],
+ "dos1": [
+  "岛山公园 · 入口",
+  "Daderot",
+  "CC0",
+  "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul,_South_Korea_-_DSC00412.JPG",
+  "https://creativecommons.org/publicdomain/zero/1.0/",
+  "Dosan Memorial Park - Seoul, South Korea - DSC00412.JPG"
+ ],
+ "dos3": [
+  "岛山公园树荫",
+  "pcamp",
+  "CC BY 2.0",
+  "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Dosan_Park-06.jpg",
+  "https://creativecommons.org/licenses/by/2.0",
+  "Korea-Seoul-Dosan Park-06.jpg"
+ ],
+ "dine2": [
+  "猪脊骨汤 · 菜式示意",
+  "travel oriented",
+  "CC BY-SA 2.0",
+  "https://commons.wikimedia.org/wiki/File:Gamja-tang_5.jpg",
+  "https://creativecommons.org/licenses/by-sa/2.0",
+  "Gamja-tang 5.jpg"
+ ],
+ "bab2": [
+  "猪肉汤饭 · 菜式示意",
+  "chomjong",
+  "CC BY 2.0",
+  "https://commons.wikimedia.org/wiki/File:Dwaeji-gukbap_1.jpg",
+  "https://creativecommons.org/licenses/by/2.0",
+  "Dwaeji-gukbap 1.jpg"
+ ],
+ "foodchicken2": [
+  "韩式炖鸡 · 菜式示意",
+  "Jordi Sanchez",
+  "CC BY-SA 2.0",
+  "https://commons.wikimedia.org/wiki/File:Jjimdak_1.jpg",
+  "https://creativecommons.org/licenses/by-sa/2.0",
+  "Jjimdak 1.jpg"
+ ],
+ "hot3": [
+  "辣炒年糕和紫菜饭卷 · 菜式示意",
+  "Sgroey",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Tteok-bokki_and_kimbap_at_a_Seoul_snack_bar.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Tteok-bokki and kimbap at a Seoul snack bar.jpg"
+ ],
+ "bowl4": [
+  "韩式拌饭 · 菜式示意",
+  "abex (a flickr user)",
+  "CC BY-SA 2.0",
+  "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg",
+  "https://creativecommons.org/licenses/by-sa/2.0",
+  "Korean.food-Bibimbap-02.jpg"
+ ],
+ "nine5": [
+  "首尔 9 号线 · 车厢",
+  "acrofan.com",
+  "CC BY-SA 3.0",
+  "https://commons.wikimedia.org/wiki/File:Seoul_Metro9_subway_chair.JPG",
+  "https://creativecommons.org/licenses/by-sa/3.0",
+  "Seoul Metro9 subway chair.JPG"
+ ],
+ "noo1": [
+  "刀切面 · 菜式示意",
+  "by Bernat",
+  "CC BY-SA 2.0",
+  "https://commons.wikimedia.org/wiki/File:Korean.noodles-Kalguksu-Jjolmeyon.jpg",
+  "https://creativecommons.org/licenses/by-sa/2.0",
+  "Korean.noodles-Kalguksu-Jjolmeyon.jpg"
+ ],
+ "tik1": [
+  "首尔地铁 · 单次票和充值机示例",
+  "LandAndTree",
+  "CC BY 4.0",
+  "https://commons.wikimedia.org/wiki/File:Ticket_Vending_and_Card_Reload_Machine_-_Seoul_Metropolitan_Subway_20240713.jpg",
+  "https://creativecommons.org/licenses/by/4.0",
+  "Ticket Vending and Card Reload Machine - Seoul Metropolitan Subway 20240713.jpg"
+ ],
+ "coat1": [
+  "首尔时装周 · 2027 春夏秀场",
+  "Republic of Korea",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Seoul_Fashion_Week_2027_S_S_(55501661559).jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Seoul Fashion Week 2027 S S (55501661559).jpg"
+ ],
+ "coat3": [
+  "首尔时装周 · 2027 春夏男装",
+  "Republic of Korea",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Seoul_Fashion_Week_2027_S_S_(55500502382).jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Seoul Fashion Week 2027 S S (55500502382).jpg"
+ ],
+ "ding3": [
+  "烤猪肉蘸凤尾鱼酱 · 菜式示意",
+  "대경라이프",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Korean_barbecue_-_dipping_grilled_pork_shoulder_in_meljeot.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Korean barbecue - dipping grilled pork shoulder in meljeot.jpg"
+ ],
+ "yeonnam1": [
+  "延南洞 · 林荫路",
+  "azer0",
+  "CC BY 2.0 kr",
+  "https://commons.wikimedia.org/wiki/File:%EC%97%B0%EB%82%A8%EB%8F%99_(20240803)_2.jpg",
+  "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+  "연남동 (20240803) 2.jpg"
+ ],
+ "yeonnam4": [
+  "延南洞 · 屋顶眺望",
+  "hyoyuni",
+  "CC BY 4.0",
+  "https://commons.wikimedia.org/wiki/File:%EC%97%B0%EB%82%A8%EC%98%A5%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B4%EC%9D%B4%EB%8A%94_%EC%A0%84%EB%A7%9D_2.jpg",
+  "https://creativecommons.org/licenses/by/4.0",
+  "연남옥탑에서 보이는 전망 2.jpg"
+ ],
+ "ys5": [
+  "汝矣岛站 · 5 号线站名牌",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Seoul-metro-526-Yeouido-station-sign-20180913-173412.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Seoul-metro-526-Yeouido-station-sign-20180913-173412.jpg"
+ ],
+ "suje1": [
+  "韩式手撕面片 · 传统清汤做法示意",
+  "Steve Longus",
+  "CC BY 2.0",
+  "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Sujebi-01.jpg",
+  "https://creativecommons.org/licenses/by/2.0",
+  "Korean.cuisine-Sujebi-01.jpg"
  ]
 };

@@ -24,3 +24,12 @@
 | data/season.js、updates.js | 冬季活动、城市补充和后续更新 |
 | app.js | 行程、收藏、检索、地点详情和筛选 |
 | style.css | 桌面与手机界面 |
+
+## 首晚攻略和门店核查
+
+- [16 点到酒店 · 岛山旗舰店](https://kaichunjun.github.io/seoul-notes/#plan/dosan/16/30) · [17 点到酒店 · 弘大](https://kaichunjun.github.io/seoul-notes/#plan/hongdae/17/30) · [步行逛金浦](https://kaichunjun.github.io/seoul-notes/#plan/gmp) · [地铁买票](https://kaichunjun.github.io/seoul-notes/#tickets)。
+- [吃喝](https://kaichunjun.github.io/seoul-notes/#picks/food) · [购物](https://kaichunjun.github.io/seoul-notes/#picks/buy) · [限定](https://kaichunjun.github.io/seoul-notes/#picks/limit) · [名录](https://kaichunjun.github.io/seoul-notes/#catalog/gmp)。
+- 2026 年 12 月 17 日版收录首尔和金浦精选 117 条，含顾客反馈 71、实访报道 14、媒体报道 2、社群反馈 3、编辑判断 27。58 条有平台分数和样本说明。精选地点及补充说明共引用 287 个不同链接。部分限期活动会在过期后从列表隐藏。旧版仁川十条保留数据及详情旧链接，行程、搜索与街区索引不再推荐停留。
+- 地点补充保存在 [岛山](data/dosan.js)、[金浦](data/gimpo.js)、[首尔西部等](data/mapo.js)、[其余商圈](data/city.js)、[补充核对](data/more.js)。每个新地点还要以相同 id 添加一条 window.NOTES，至少写 cn 中文名或店型、biz 主营、kind 信息来源类型、good 看点、caution 注意事项、refs 来源数组。可补 score 分数和样本、way 到店走法、order 点单或购买建议。未经核实的分店不能借用品牌或其他分店评分。
+- [金浦楼层名录](data/gmp-index.js) 按门牌原名、楼层、类别、来源、中文译名或店型以及主营六列维护。目录来自两份公开整理，商户和服务设施分列，不代表每一家当天营业。先核对标题、地址、分店、楼层，再查用餐时段和截单，最后对照顾客评论与品牌资料。
+- [visit.js](visit.js) 负责购票、晚间路线、精选及名录。行程链接依次为路线、到店小时、办入住和进站分钟、仁川航站楼。所有操作在本地运行，导航至外部地图后依照相应服务的隐私规则。
