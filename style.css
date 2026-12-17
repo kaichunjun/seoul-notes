@@ -80,3 +80,8 @@ dialog{width:min(92vw,620px);padding:0;border:none;border-radius:20px;box-shadow
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 #hero:has([src*="se5"])>img{object-position:50% 62%}.rowtools .maplink{min-height:30px}.rail span{font-variant-numeric:tabular-nums}
+
+.herotext p span{display:inline-block}
+@media(max-width:540px){.herotext p:has(span){max-width:100%;text-wrap:wrap}.herotext p span{display:block}}
+.speed table th:first-child{position:sticky;left:0;background:#fff}.speed table thead th:first-child{background:#f5f5f4}.speed tr.picked th:first-child{background:#fff5eb}
+@media(max-width:760px){.speed:before{content:"向左滑动表格看每区建议 →";display:block;color:#686969;font-size:13px;margin-bottom:8px}}

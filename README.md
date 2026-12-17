@@ -1,0 +1,26 @@
+# 首尔漫游 · Seoul Notes
+
+[打开网站](https://kaichunjun.github.io/seoul-notes/) · [首晚路线](https://kaichunjun.github.io/seoul-notes/#plan) · [交通指南](https://kaichunjun.github.io/seoul-notes/#transit) · [双机场](https://kaichunjun.github.io/seoul-notes/#airports)
+
+中文城市图文指南。所有时间按韩国当地时间，行程选项只在页面内计算。收藏保存在本机浏览器，清除站点数据会移除收藏。网站不收集定位和酒店信息。
+
+## 继续加地点
+
+在 [data/updates.js](data/updates.js) 的 `window.PLACES.push(` 后参照已有条目插入一组数据，条目之间用逗号分开。运行 `node check.cjs` 核对 ID、分类、日期、地址、来源和配图。发布源为 main 分支根目录，提交更新后 GitHub Pages 自动重新部署。不需要安装运行依赖。双击 index.html 可预览，也可以在这里运行 `python3 -m http.server 8080 --bind 127.0.0.1`。
+
+- 每个地点用唯一小写英文 id，供分享链接和收藏引用。旧 id 不要改。详情链接使用 `#place/英文id`，街区使用 `#area/区域英文key`。
+- area 与 [data/areas.js](data/areas.js) 中的中文对应。新街区还需录入照片、当地交通和所在区车速。新机场区域须明确边界与航站楼。
+- ko 用 Naver 能搜索的韩文店名，spot 写地址和楼层。登记开业日期，再标「新店」。限量商品注明范围、时间和有无库存依据。
+- 临时活动填 start / end，格式 YYYY-MM-DD。到期后从探索和搜索隐藏，保留收藏与旧链接。常设店内的促销写明日期并定期复查。更新资料核验日期时请同步 index.html。
+- [data/images.js](data/images.js) 存放图源、许可、署名和原文件名。[照片列表](https://kaichunjun.github.io/seoul-notes/#sources) 提供逐图链接。各图沿用其原有授权，页面内使用 WebP 和响应式裁切。配图展示街区或活动环境，具体门店另附原始来源和图片搜索。
+- [交通来源](data/traffic.js) 包含分区统计与时间依据。车程为行程预算，车速使用首尔市 2025 年统计，实际交通、班次、库存和营业时间需当天复核。未接入自动抓取或实时定位。
+
+## 文件分工
+
+| 文件 | 内容 |
+|---|---|
+| data/west.js、east.js | 街区、店铺与体验 |
+| data/airports.js | 仁川和金浦，包括区内限制 |
+| data/season.js、updates.js | 冬季活动、城市补充和后续更新 |
+| app.js | 行程、收藏、检索、地点详情和筛选 |
+| style.css | 桌面与手机界面 |

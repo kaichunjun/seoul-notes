@@ -27,11 +27,12 @@ const src=(k)=>'assets/'+k+'.webp', img=(k,lazy=true)=>`<img src="${src(k)}" alt
 const ext=(a,b,cl='')=>`<a class="${cl}" href="${esc(b)}" target="_blank" rel="noopener noreferrer">${esc(a)} ${ic('out',14)}</a>`;
 const links=a=>`<div class="links">${a.map(([x,y])=>ext(x,y)).join('')}</div>`
 const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+for (const p of PLACES) if(p.end&&!p.tags.includes('当季'))p.tags.push('当季')
 const all=Object.values(AREAS), places=PLACES.filter(p=>!p.end||p.end>=today()), byId=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const areaHref=a=>'#area/'+a.key, placeHref=p=>'#place/'+p.id;
 const where=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const nav={home:'探索首尔',plan:'首晚路线',transit:'交通指南',airports:'双机场'};
-const cats={'全部':'grid','新店':'star','时尚':'shirt','限定':'tag','美食':'food','咖啡':'coffee','拍照':'camera','玩乐':'game','唱片':'record','购物':'bag'};
+const cats={'全部':'grid','新店':'star','当季':'game','时尚':'shirt','限定':'tag','美食':'food','咖啡':'coffee','拍照':'camera','玩乐':'game','唱片':'record','购物':'bag'};
 const routes=Object.keys(nav), key='seoul-notes-favorites-v1';
 let favorites=new Set(),slide=0,toastTimer,route='',part='',tag='全部',layout='grid';
 try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(s=>byId[s]||all.some(a=>s===a.key)))}catch{}
@@ -67,7 +68,7 @@ function showHero(){
  const [photo,title,desc,cta,url,label]=hero[slide]
  $('#hero').innerHTML=`${img(photo,false)}<div class="hero-cover"></div>
  <div class="herotext"><div class="eyebrow"><i></i> SEOUL, KR <span>／</span> <time id="time">${seoulTime()}</time> KST</div>
- <h1>${title}${slide===0?plane:''}</h1><p>${desc}</p><a class="primary" href="${url}">${cta} ${ic('arrow',19)}</a></div>
+ <h1>${title}${slide===0?plane:''}</h1><p>${slide===0?desc.replace('去弘大逛到入夜。','<span>去弘大逛到入夜。</span>'):desc}</p><a class="primary" href="${url}">${cta} ${ic('arrow',19)}</a></div>
  <div class="hero-nav"><span>${ic('pin',16)}${label}</span><button data-slide="-1" aria-label="上一张">${ic('prev',18)}</button><button data-slide="1" aria-label="下一张">${ic('next',18)}</button></div>
  <div class="pages">${hero.map((_,i)=>`<button aria-label="第 ${i+1} 张" data-index="${i}" class="${i===slide?'on':''}"></button>`).join('')}</div>`
 }
@@ -94,7 +95,7 @@ function discover(){
  const ps=filter(places),count=new Set(ps.map(p=>p.area)).size
  $('#results').innerHTML=`<div class="heading"><h2>探索首尔</h2><small>${count} 个区域 · ${ps.length} 个地点</small>
  <div class="segment"><button data-layout="grid" aria-pressed="${layout==='grid'}">${ic('grid',16)}街区</button><button data-layout="list" aria-pressed="${layout==='list'}">${ic('list',17)}地点</button></div></div>
- ${chips(places)}${tag==='限定'?'<p class="hint">收录有发售记录的门店、城市或渠道限定，库存与补货看当天。</p>':tag==='新店'?'<p class="hint">本辑选自 2026 年开业的实体店，按区域展示。</p>':''}
+ ${chips(places)}${tag==='限定'?'<p class="hint">收录有发售记录的门店、城市或渠道限定，库存与补货看当天。</p>':tag==='当季'?'<p class="hint">按首尔日期显示本季活动和即将开放的场次。查看地点详情可见起止日期。</p>':tag==='新店'?'<p class="hint">本辑选自 2026 年开业的实体店，按区域展示。</p>':''}
  ${layout==='grid'?grid(ps):list(ps)}`
 }
 function home(){
@@ -109,7 +110,7 @@ const cover=(photo,k,title,caption='',like='')=>`<section class="cover">${img(ph
 const rail=r=>`<div class="rail">${r.map(s=>'<span>'+s+'</span>').join('')}</div>`
 const note=(t,d)=>`<section class="note"><h3>${t}</h3><p>${d}</p></section>`;
 function area(){
- const a=all.find(x=>x.key===part);if(!a)return missing()
+ const a=all.find(x=>x.key===(part==='ddp'?'dongdaemun':part));if(!a)return missing()
  const air=['金浦','仁川'].includes(a.name),ps=places.filter(p=>p.area===a.name)
  if(!ps.some(p=>p.tags.includes(tag)))tag='全部'
  const sp=SPEED[a.district]
@@ -153,10 +154,10 @@ function plan(){
  <div class="settings">
  <label>抵达航站楼<select id="terminal">${['T2','T1'].map(t=>`<option ${t===prefs.terminal?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>首尔日期<input type="date" value="${prefs.date}" id="tripdate"></label>
- <label>放好行李，几点出发<select id="ready">${Array.from({length:47},(_,i)=>i*15+720).map(t=>`<option value="${t}" ${prefs.ready===t?'selected':''}>${tt(t)}</option>`).join('')}</select></label>
+ <label>放好行李，几点出发<select id="ready">${Array.from({length:39},(_,i)=>i*15+840).map(t=>`<option value="${t}" ${prefs.ready===t?'selected':''}>${tt(t)}</option>`).join('')}</select></label>
  <label>今晚想去<select id="mode">${['自动推荐','弘大','金浦'].map(t=>`<option ${t===prefs.mode?'selected':''}>${t}</option>`).join('')}</select></label></div>
  <section id="itinerary" aria-live="polite"></section>
- <div class="heading"><h2>从机场到酒店</h2></div>${rail(['仁川 T1 / T2','金浦机场','弘大入口','首尔站'])}
+ <div class="heading"><h2>从机场到酒店</h2></div><p class="lead">刚落地时先估到站窗口。入境、行李和走到车站先留 60–90 分钟，等车另留 10–15 分钟，再加下方的铁路车程。酒店接驳和寄存时间按实际距离加。遇到长队，直接调整上面的出发时间。</p>${rail(['仁川 T1 / T2','金浦机场','弘大入口','首尔站'])}
  <div class="twocol">${note('找蓝色普通车','入境取行李后跟 Airport Railroad 到 B1。选一般列车 일반열차 往首尔站 서울역，在金浦机场 김포공항 下。直达车 직통열차 会跳过金浦。')}
  ${note('行李多就比门到门时间','先查酒店到金浦机场站的步行时间。离站远、下雨或箱子多，可以在仁川正规出租车站直接给司机看酒店的韩文地址，确认高速费与预估总价。')}</div>
  ${links([...railRefs,metroRefs[6]])}${go('看分区高峰和乘车步骤','#transit')}`
@@ -193,14 +194,16 @@ function calc(){
    if(at<=1350){
     step(tt(at),'晚餐选一家','一人吃 '+short('boseung','热汤饭')+'，多人去 '+short('jeju-grill','济州烤肉')+'。有队伍就换店，吃烤肉如果过了 23:20，直接评估打车。')
    }else step(tt(at),'深夜用餐，返程打车',short('jeju-grill')+' 的常规截单为次日 02:30。提前保存酒店韩文地址，这个时间不再安排购物或赶末班。')
+   if(at<1230)step(tt(Math.max(at+70,1155)),'留一点时间听唱片或拍夜景',short('turn-down','延南的黑胶咖啡馆')+' 可作休息点。走累了随时回金浦，不必等到最后一班。')
    if(at<=1350)step('23:15','建议开始回程','走回弘大入口，找机场铁路往仁川机场或黔岩 검암。争取坐 23:48，常规末班 00:08 仍停金浦。检票口到站台要时间，错过就打车。')
   }else step(tt(t),'不再赶地铁逛店','主力门店已关。留在酒店附近，地图筛营业中，再核对是否还能点餐。')
  }else{
   title=t>1260?'留在金浦 · 先确认夜宵':'金浦 · 室内逛乐天'
   let at=t+15
   if(at+40<=(weekend?1230:1200)){step(tt(at),'先去百货 GF 试衣',short('gmp-marithe')+' 和 '+short('gmp-uniform')+' 同层，专柜比商场关得早。');at+=50}
+  if(at<=1100){step(tt(at),'逛书店，坐下来喝咖啡',short('gmp-books')+' 在 MF，'+short('gmp-pico')+' 在购物中心 GF。先到书店找唱片，晚饭前再喝咖啡。');at=Math.max(1080,at+95)}
   if(at<=1255){step(tt(at),'先点热食',short('gmp-hantiok')+' 在购物中心 GF，保守按 21:20 截单，节假日提前查。');at+=45}
-  if(at<=1290){step(tt(at),'MF 的唱片架',short('gmp-books')+' 常规 22:00 关。'+(at<=1210?'还能去 GF 找 '+short('gmp-pico')+' 或 '+short('gmp-isung')+'。':'先找最想买的专辑，别再跨楼。'))}
+  if(at<=1290&&!steps.some(x=>x[1].includes('书店'))){step(tt(at),'MF 的唱片架',short('gmp-books')+' 常规 22:00 关。'+(at<=1210?'还能去 GF 找 '+short('gmp-pico')+' 或 '+short('gmp-isung')+'。':'先找最想买的专辑，别再跨楼。'))}
   if(!steps.length)step(tt(t),'留在酒店附近','热食档口可能已经截单。用 Naver 找附近营业中的店，先确认最后点餐时间。别指望机场免税区。')
  }
  const train=t2?'44 分钟 · ₩4,950':'38 分钟 · ₩4,350'
@@ -253,7 +256,7 @@ function airports(){
  $('#side').onchange=e=>{airside=e.target.checked;showAirport()}; showAirport()
 }
 function showAirport(){
- const g=airport==='金浦',t2=airport==='T2',f=places.filter(p=>g?p.area==='金浦':p.area==='仁川'&&(p.spot.includes(airport)))
+ const g=airport==='金浦',t2=airport==='T2',f=places.filter(p=>g?p.area==='金浦':p.area==='仁川'&&p.spot.includes(airport))
  const ap=f.filter(p=>airside||!['icn-craft','gmp-lotte'].includes(p.id))
  $('#airportResults').innerHTML=`${note(g?'航站楼外 · 乐天商场':t2?'T2 · 先看行李和时间':'T1 · 少绕路',g?'从金浦机场站跟 롯데몰 指示走地下通道。先在 GF（B2）吃饭或试衣，再去 MF（B1）翻唱片。博物馆要走出机场。':t2?'时间紧就停在 1F 到达区，饿了下 B1 吃面再去机场铁路。有一小时余量再上 5F 看飞机。':'要进城就直奔 B1 交通中心，顺路逛 HiKR。上 4F 看文化街要多留一点时间。')}${go(g?'放下行李去逛街':'看去金浦的车程','#plan')}
  <div class="heading"><h2>${g?'金浦':'仁川 '+airport}能去的地方</h2><small>${ap.length} 处</small></div>${list(ap)}`
@@ -263,7 +266,7 @@ function sources(){
  view.innerHTML=back()+'<h1>资料与照片</h1><p class="lead">营业时间及活动资料核对至 2026 年 12 月 17 日，按首尔当地时间。地址、发售和活动证据列在各地点末尾。商场、品牌和餐厅可能分别调整营业，遇节假日请按当天公告。路线为编辑建议，未接入实时车流、库存和排队数据。</p>'+
  Object.entries(REFERENCES).map(([t,v])=>'<h3>'+t+'</h3>'+links(v)).join('')+
  '<div class="heading"><h2>街区实拍与图像授权</h2></div><p class="hint">街区图展示周边环境，活动图可能摄于往届。店内陈列请看各店原文和现场照片链接。照片来自 Wikimedia Commons，按各自许可缩放、压缩为 WebP，版面按比例裁切。若有改编，沿用对应原图许可。</p><div class="credits">'+
- Object.entries(IMAGES).map(([id,[caption,by,license,url,licenseUrl,title]])=>`<figure>${img(id)}<figcaption>${ext(caption,url)} · ${esc(by)} · ${ext(license,licenseUrl)}<small>${esc(title)}</small></figcaption></figure>`).join('')+'</div>'
+ Object.entries(IMAGES).map(([id,[caption,by,license,url,licenseUrl,title]])=>`<figure>${img(id)}<figcaption>${ext(caption,url)} · ${esc(by)} · ${licenseUrl?ext(license,licenseUrl):esc(license)}<small>${esc(title)}</small></figcaption></figure>`).join('')+'</div>'
 }
 function search(){
  $('.searchbox').innerHTML=`<div class="input">${ic('search')}<input type="search" aria-label="搜索关键词" placeholder="搜街区、店名、韩文或品类" autofocus><button id="close" aria-label="关闭">${ic('close')}</button></div><div id="matches"></div>`
