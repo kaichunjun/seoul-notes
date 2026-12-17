@@ -121,3 +121,4 @@ dialog{width:min(92vw,620px);padding:0;border:none;border-radius:20px;box-shadow
 #enlarge{border:0;padding:0;width:min(920px,95vw);border-radius:15px;max-height:92vh;overflow:auto;background:#121212;color:white}
 #enlarge::backdrop{background:#08090ad9}#enlarge img{max-height:77vh;width:100%;object-fit:contain}#enlarge p{padding:14px 20px;font-size:14px}#enlarge a{color:#ffcc99}#enlarge button{position:absolute;right:10px;top:10px;display:grid;place-items:center;background:#111b;color:white;width:42px;height:42px;border-radius:50%}
 @media(max-width:600px){.signs{gap:8px}.signs>div{padding:16px 12px;font-size:13px}.signs b{font-size:21px}.signs span{font-size:14px}.start .go+.go{margin-left:0}.front .arrival small{display:inline}.start .rail,.steps~.rail{display:flex}.start .rail span{flex:1 1 30%}}
+.cross{display:flex;flex-wrap:wrap;gap:4px 20px;margin:16px 0}.cross .go{margin:3px 0}.switches:has([data-pick]){row-gap:9px}.rt{font-weight:550}

@@ -44,3 +44,16 @@ assert.equal(GMPINDEX.length,368)
 assert.equal(new Set(GMPINDEX.map(x=>x[0]+'|'+x[1])).size,GMPINDEX.length)
 for(const row of GMPINDEX)assert(row.length===6&&row.every(v=>v.trim())&&new URL(row[3]).protocol==='https:')
 console.log(current.length,'active selections,',refs.size,'sources,',GMPINDEX.length,'mall rows,',Object.values(NOTES).filter(n=>n.score).length,'scored.',types)
+require('./data/registry.js')
+const radii={'岛山':650,'弘大':650,'延南':550,'圣水':600},totals={}
+for(const row of window.REGISTRY){
+ const [area,name,address,cn,kr,meters]=row
+ assert.equal(row.length,6)
+ assert(Object.hasOwn(radii,area)&&Number.isInteger(meters)&&meters>=0&&meters<=radii[area])
+ assert([name,address,cn,kr].every(s=>s.trim().length))
+ assert(!/[\r\n\0]/.test(name+address))
+ totals[area]=(totals[area]||0)+1
+}
+assert.equal(Object.keys(totals).length,4)
+assert(!fs.readFileSync(path.join(__dirname,'data/registry.js'),'utf8').includes('<'))
+console.log('Official merchant directory',window.REGISTRY.length,totals)

@@ -116,13 +116,14 @@ function plan(){
  <span>预计 ${tt(arrival*60+hotelMins)} 开始逛街或进站</span></div>
  ${group('night',itineraries.map(i=>[i[0],i[2]]),k,'选一条路线')}
  <div class="it-summary"><small>${a}　/　${r}　·　${m} 分钟</small><h2>${d}</h2>
- <p>${areaFor(night)[arrival===16?7:8]} <span class="rt">约 <b>${seq.at(-1)[0]}</b> 回酒店</span></p></div>
+ <p>${ap&&arrival===17&&hotelMins===45?'约 19:10 才到店，建议改弘大。坚持去岛山就只选 HAUS。':areaFor(night)[arrival===16?7:8]} <span class="rt">约 <b>${seq.at(-1)[0]}</b> 回酒店</span></p></div>
  <p class="hint">全程为韩国时间。站到出口用时含候车，时刻是行程预算。周五晚、节假日及下雪多留 15 分钟。若预计 22:00 后才回酒店，先删最后一家店，或改弘大、金浦。</p>
  ${fromIncheon()}
  <div class="heading"><h2>${t} · 来回走法</h2></div>
  ${rail(ap?['金浦机场 9','宣靖陵 换线','江南区厅','罗德奥 K212','5 号口']:hh?['金浦机场','麻谷渡口','数字媒体城','弘大入口','8 / 9 号口']:['金浦机场站','롯데몰','百货 GF','购物中心 GF','MF 书店'])}
  ${shots(ap?['nine5','sele3','suin3']:hh?['hotong6','hotong1','hg1']:['gm1','gmst6','bowl4'])}
  <div class="steps">${seq.map(step).join('')}</div>
+ <div class="cross">${go('沿途怎么拍','#picks/photo')}${go('看 2026 新店','#picks/recent')}${go('查限定款','#picks/limit')}</div>
  ${note('打车判断',ap?'17–19 时跨城容易堵，默认 9 号线急行。返程若太挤，先看地图实时车程，加上等车仍能省 15 分钟再打车。':hh?'机场铁路直达，往返优先坐车。逛完提着多袋东西、多人同行或下雪时，比较叫车等待和到店总时间。':'走地下通道不受路堵影响。酒店若在机场外又有大件行李，叫车直接填酒店韩文地址。')}
  ${ap?localRoutes():''}
  <div class="actions"><a class="primary" href="${areaHref(dest)}">看${a}全部精选 ${ic('arrow',18)}</a><a class="secondary" href="#catalog/${k}">查店铺名录</a></div>
@@ -130,30 +131,38 @@ function plan(){
  $('#hotel').onchange=e=>{hotelMins=Number(e.target.value);plan()}
 }
 const highlights={
+ photo:[['lv-dosan','exact0','岛山 · 建筑立面'],['wiggle-dosan','dos1','岛山 · 彩色布景'],['beauty-hongdae','hdn1','弘大 · 亮灯时分'],['gyeongui-forest','yeonnam1','延南 · 街头散步'],['gmp-deck','gm1','金浦 · 飞机与地面标线'],['gmp-museum','gmst6','金浦 · 提早到的备选']],
+ recent:[['mtwey','se5','12 月 · 圣水配饰'],['on-dosan','dos1','11 月 · 岛山运动服饰'],['sennok','ss4','10 月 · 圣水香氛'],['miseki','hg1','10 月 · 弘大时装'],['madhappy','coat3','9 月 · 岛山休闲装'],['beauty-hongdae','hdn1','9 月 · 弘大美妆']],
  food:[['bongchu-rodeo','foodchicken2','岛山 · 两人分一锅'],['donsubaek','bab2','弘大 · 一人也好点'],['gmp-jeonghee','suje1','金浦 · 想尝新口味'],['jeju-grill','ding3','弘大 · 两个人吃烤肉'],['dosan-butcher','food1','岛山 · 烤肉备选'],['gmp-manseok','gm1','金浦 · 想喝热汤']],
  buy:[['on-dosan','dos1','岛山 · 2026 新开跑鞋店'],['haus-dosan','exact0','岛山 · 看装置试眼镜'],['manmade-dosan','coat3','岛山 · 韩国设计师成衣'],['kicks-hongdae','hg1','弘大 · 一次试多双鞋'],['gmp-marithe','gm1','金浦 · 针织与牛仔'],['gimbab','hdn1','弘大 · 上楼翻独立唱片']],
  limit:[['lv-dosan','exact0','岛山 · 门店发售记录'],['madhappy','coat1','岛山 · 首尔系列'],['emis-hongdae','hg1','弘大 · 指定渠道'],['gmp-sand','gm1','金浦 · 指定店伴手礼'],['sennok','se5','圣水 · 旗舰店限定记录'],['le-labo','han2','汉南 · 城市香水']]
 }
+function photoTip(p){
+ return ({
+ 'lv-dosan':'站在人行道内侧，镜头保持水平。先把巨型书脊和路人一起拍，再靠近拍材质，避开车道。外立面依当期主题而变。',
+ 'gyeongui-forest':'弘大入口站 3 号口起步，沿原铁路的长轴取景。等单人从店铺暖光前走过，再折返车站。',
+ 'gmp-museum':'先在入口找出机翼和建筑框线重叠的位置，再拍展品细节。17:30 停止入场，17 点才到酒店就跳过。'
+ })[p.id]||p.tip
+}
 function picks(){
  if(Object.hasOwn(highlights,part))picked=part
  const z=highlights[picked]
- const tc=picked==='food'?['美食','咖啡']:picked==='limit'?['限定']:['时尚','购物','唱片']
+ const tc=picked==='recent'?['新店']:picked==='photo'?['拍照']:picked==='food'?['美食','咖啡']:picked==='limit'?['限定']:['时尚','购物','唱片']
  const other=places.filter(p=>p.tags.some(t=>tc.includes(t))&&!z.some(x=>x[0]===p.id))
- view.innerHTML=`${back()}${cover(picked==='food'?'food1':picked==='buy'?'hg1':'exact0','SEOUL　/　EDITORS’ PICKS','吃喝与购物','按到店方便、特色和晚间营业筛选，再看顾客怎么说。')}
- ${group('pick',[['food','今晚吃什么'],['buy','好逛的店'],['limit','限定购买']],picked,'挑选主题')}
- <p class="lead">${picked==='food'?'先看哪家适合同行人数、几点截单，再看口味。评分附平台与样本，跨平台不直接排名。':picked==='limit'?'有过发售记录，库存待到店确认。可给店员看「이 매장 한정 상품이 있나요?」（这里有门店限定吗？）':'每区先选最值得停留的一间。中文名包含通行译法、音译或店型说明，找店请用韩文名。'}</p>
+ view.innerHTML=`${back()}${cover(picked==='photo'?'yeonnam4':picked==='recent'?'coat1':picked==='food'?'food1':picked==='buy'?'hg1':'exact0','SEOUL　/　EDITORS’ PICKS','吃喝与购物','按到店方便、特色和晚间营业筛选，再看顾客怎么说。')}
+ ${group('pick',[['food','今晚吃什么'],['buy','好逛的店'],['limit','限定购买'],['photo','拍照点'],['recent','2026 新店']],picked,'挑选主题')}
+ <p class="lead">${picked==='photo'?'街区配图用于认识周围环境。店内陈列会变化，点进详情可查门店实拍。商店拍摄先问能否取景，机场只在开放观景区拍。':picked==='recent'?'按已查到的开店月份倒序。想把时间花在最新一间，岛山看昂跑，弘大看美妆和潮服。新开业不代表开业赠品还在。':picked==='food'?'先看哪家适合同行人数、几点截单，再看口味。评分附平台与样本，跨平台不直接排名。':picked==='limit'?'有过发售记录，库存待到店确认。可给店员看「이 매장 한정 상품이 있나요?」（这里有门店限定吗？）':'每区先选最值得停留的一间。中文名包含通行译法、音译或店型说明，找店请用韩文名。'}</p>
  <div class="featured-list">${z.map(([id,k,title])=>{
  const p=byId[id],n=NOTES[id]
  return `<a href="${placeHref(p)}"><figure>${img(k)}<figcaption>${esc(IMAGES[k][0])}</figcaption></figure>
  <div><small>${title}</small><h3>${cnOf(p)} ${ic('next',16)}</h3><span>${esc(p.name)}</span>
- <p>${esc(n?.biz||p.desc)}</p><p>${esc(n?.order||p.tip)}</p>
+ <p>${esc(n?.biz||p.desc)}</p><p>${esc(picked==="photo"?photoTip(p):picked==="recent"?p.desc:n?.order||p.tip)}</p>
  <div class="voice"><b>${esc(n?.score||n?.kind||'编辑建议')}</b><p>${esc(n?.good||p.desc)} ${esc(n?.caution||'')}</p></div>
  <small>${esc(p.hours)}</small></div></a>`
  }).join('')}</div>
  ${go('查金浦与首尔店铺名录','#catalog')}
- <details class="more"><summary>其余${picked==='food'?'餐饮和咖啡':picked==='buy'?'购物店铺':'限定'} · ${other.length} 处</summary>${list(other)}</details>`
+ <details class="more"><summary>其余${picked==='photo'?'拍照点':picked==='recent'?'新店':picked==='food'?'餐饮和咖啡':picked==='buy'?'购物店铺':'限定'} · ${other.length} 处</summary>${list(other)}</details>`
 }
-const cityDirectory=false
 const areaNames={dosan:'岛山',hongdae:'弘大',gmp:'金浦',yeonnam:'延南',seongsu:'圣水'}
 const slugFor=z=>Object.keys(areaNames).find(k=>areaNames[k]===z)
 let registryLoading
@@ -163,23 +172,13 @@ function catalog(){
  const area=mall?'金浦':zoneName==='岛山'?'狎鸥亭':zoneName
  view.innerHTML=`${back()}${cover(AREAS[area].photo,'SHOP FINDER　/　SEOUL','店铺名录','按街道、韩文店名或品类查位置，点开地图对分店。')}
  ${group('zone',Object.entries(areaNames),slugFor(zoneName),'名录区域')}
- <p class="lead">${mall?'乐天购物中心和百货分开标楼层。337 条商户与餐饮记录，另有 31 条设施。GF 是地下二层，MF 是地下一层。':!cityDirectory?'按韩文名、中文、地址或品类查精选，点店名查看详细资料。':'韩国商圈登记资料 · 2026 年 9 月底。距离按片区中心直线粗算。店铺用登记韩名，中文是分类。'}</p>
+ <p class="lead">${mall?'乐天购物中心和百货分开标楼层。337 条商户与餐饮记录，另有 31 条设施。GF 是地下二层，MF 是地下一层。':'韩国商圈名录 · 2026 年 9 月底。四个范围共 7,453 条餐饮与零售记录，距离按各自中心直线粗算。未逐一核实营业情况。店铺用登记韩名，中文是分类。'}</p>
  ${go('看'+area+'逐店介绍与评价',areaHref(AREAS[area]))}
  <div id="book" aria-live="polite">正在载入名录…</div>
  <details class="more"><summary>覆盖范围与核对方法</summary><p>金浦采用 12 月 13 日的商户楼层整理和 9 月设施表，按店名和楼层整理，同品牌不同楼层分列。楼层表为第三方转载。中文含音译与店型说明，店名以韩文或原文为准。</p>
- <p id="scope"></p><p>名录仅用于发现店铺。登记不等于仍营业，韩文招牌和登记名可能有差异。出发前点地图核对地址、近期照片和当日营业时间。单独查过的店有精选详情，名录其余条目没有逐一核实营业与评价。</p>
+ <p id="scope"></p><p>「搜评价」会在 Naver 搜索原名、地址及韩文 후기，结果可能含同名分店或推广文章。名录仅用于发现店铺。登记不等于仍营业，韩文招牌和登记名可能有差异。出发前点地图核对地址、近期照片和当日营业时间。登记店名与地图不一致时，用道路地址搜索。单独查过的店有精选详情，名录其余条目没有逐一核实营业与评价。</p>
  ${links(directoryRefs)}</details>`
  setScope()
- if(!mall&&!cityDirectory){
-  const subset=places.filter(p=>p.area===area)
-  $('#book').innerHTML='<div class="look"><input type="search" id="term" aria-label="搜名录" placeholder="中文、韩文、品牌、品类或门牌号"></div><div id="filtered"></div>'
-  const draw=()=>{
-   const term=$('#term').value.trim().toLowerCase()
-   const results=subset.filter(p=>[p.name,p.ko,cnOf(p),p.spot,p.desc,NOTES[p.id].biz,...p.tags].join(' ').toLowerCase().includes(term))
-   $('#filtered').innerHTML=results.length?list(results):'<p>未找到对应店铺，请缩短关键词。</p>'
-  }
-  $('#term').oninput=draw;draw();return
- }
  if(mall||window.REGISTRY)return fillBook(mall)
  if(!registryLoading)registryLoading=new Promise((resolve,reject)=>{
   let s=document.createElement('script');s.src='data/registry.js';s.onload=resolve;s.onerror=reject;document.head.append(s)
@@ -190,8 +189,7 @@ function catalog(){
  })
 }
 function setScope(){
- if(!cityDirectory){$('#scope').textContent='首尔部分以已核查的精选为范围，按商圈列出。';return}
- $('#scope').textContent='市区按坐标选取餐饮与零售，岛山 37.524, 127.0368 周围 650 米，弘大 37.5543, 126.9237 周围 650 米，延南 37.562, 126.922 周围 550 米，圣水 37.5435, 127.054 周围 600 米。重叠归最近中心，未覆盖整座首尔。'
+ $('#scope').textContent='从韩国小商工人市场振兴公团的首尔商户资料中筛选餐饮与零售。首尔原始 552,422 条，范围内符合分类的有 7,582 条。按名称和道路地址去重后余 7,453 条。岛山 37.524, 127.0368 周围 650 米，弘大 37.5543, 126.9237 周围 650 米，延南 37.562, 126.922 周围 550 米，圣水 37.5435, 127.054 周围 600 米。重叠归最近中心，部分门牌下可能有多间同名店。未覆盖整座首尔。'
 }
 function fillBook(mall){
  const rows=mall?GMPINDEX:REGISTRY.filter(r=>r[0]===zoneName)
@@ -205,8 +203,8 @@ function fillBook(mall){
   const filtered=rows.filter(r=>(!cat||cat===r[mall?2:3])&&(!floor||r[1]===floor)&&(!term||norm((mall?[...r.slice(0,3),...r.slice(4)]:r.slice(1,5)).join(' ')).includes(term)))
   $('#total').textContent=zoneName+' · '+filtered.length.toLocaleString()+' 条匹配 / 共 '+rows.length.toLocaleString()+' 条'
   $('#rows').innerHTML=filtered.slice(0,limit).map(r=>{
-   const [primary,sub,tag,address,query]=mall?[r[4],r[0],r[2]+' · '+r[5],r[1],'롯데몰 김포공항 '+r[0]]:[r[1],r[4],r[3]+' · 约 '+r[5]+' 米',r[2],r[2]+' '+r[1]]
-   return `<article><div><small>${esc(tag)}</small><h3 lang="ko">${esc(primary)}</h3><p>${esc(sub)}　${esc(address)}</p></div><div>${ext('地图',where(query),'maplink')}${mall?ext('楼层表',r[3],'maplink'):''}</div></article>`
+   const [primary,sub,tag,address,query]=mall?[r[4],r[0],r[2]+' · '+r[5],r[1],'롯데몰 김포공항 '+r[0]]:[r[1],r[4],r[3]+' · 约 '+r[5]+' 米',r[2],r[1]+' '+r[2]]
+   return `<article><div><small>${esc(tag)}</small><h3 lang="ko">${esc(primary)}</h3><p>${esc(sub)}　${esc(address)}</p></div><div>${ext('地图',where(query),'maplink')}${ext('搜评价','https://search.naver.com/search.naver?query='+encodeURIComponent(query+' 후기'),'maplink')}${mall?ext('楼层表',r[3],'maplink'):''}</div></article>`
   }).join('')||'<p>未找到对应记录。试试缩短关键词、换用韩文或取消条件。</p>'
   $('#moreRows').hidden=filtered.length<=limit
  }
@@ -242,6 +240,8 @@ document.addEventListener('click',e=>{
   history.replaceState({visited:true},'',hash)
   previousHash=hash
   render()
+  const chosen=$('.switches [aria-pressed="true"][data-pick]')
+  if(chosen)chosen.parentElement.scrollLeft=chosen.offsetLeft-chosen.parentElement.offsetLeft-24
  }
  if('reload'in d)catalog()
 })
