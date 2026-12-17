@@ -37,7 +37,7 @@ const routes=Object.keys(nav), key='seoul-notes-favorites-v1';
 let favorites=new Set(),slide=0,toastTimer,route='',part='',tag='全部',layout='grid';
 try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(s=>byId[s]||all.some(a=>s===a.key)))}catch{}
 const hero=[
- ['skyr4','首尔漫游','仁川落地，金浦放行李。去岛山逛旗舰店，或在弘大吃晚饭。','安排第一晚','#plan','首尔 · 日落时分'],
+ ['skyr4','首尔漫游','仁川落地，金浦放行李。去岛山逛旗舰店，或在弘大吃晚饭。','对比五条路线','#plan','首尔 · 日落时分'],
  ['se5','逛遍圣水','从延武场街出发，找一间澡堂香氛店，再试首尔新款。','探索圣水','#area/seongsu','圣水 · 延武场街'],
  ['an1','北村慢行','从安国的工艺馆走进韩屋巷，在日落前留出一杯茶的时间。','看看安国','#area/anguk','安国 · 北村韩屋村'],
  ['hdn1','弘大入夜','先选衣服和鞋，再拐进唱片店，最后吃一碗热汤饭。','走进弘大','#area/hongdae','弘大 · 夜街']
@@ -229,7 +229,7 @@ function render(){
   if(['16','17'].includes(a[2]))arrival=Number(a[2])
   if(['20','30','45'].includes(a[3]))hotelMins=Number(a[3])
   if(['T1','T2'].includes(a[4]))icn=a[4]
-  if(['work','sat','sun'].includes(a[5]))filmDay=a[5]
+  if(dayChoices.some(x=>x[0]===a[5]))filmDay=a[5];else if(a[5]==='work')filmDay='wed'
  }
  try{tag=decodeURIComponent(a[2]||'全部')}catch{tag='全部'}
  if(!Object.hasOwn(cats,tag))tag='全部'
