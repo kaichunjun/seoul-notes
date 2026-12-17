@@ -2,9 +2,9 @@
 const fs=require('node:fs'), assert=require('node:assert/strict'),path=require('node:path')
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
 global.window={PLACES:[],NOTES:{}}
-for(const [,src] of html.matchAll(/<script src="(data\/[\w.-]+)"><\/script>/g))require('./'+src)
+for(const [,src] of html.matchAll(/<script src="(data\/[\w.-]+)(?:\?v=\d+)?"><\/script>/g))require('./'+src)
 const {PLACES,AREAS,IMAGES,REFERENCES}=window,ids=new Set(Object.values(AREAS).map(a=>a.key))
-const tags=['时尚','新店','限定','购物','美食','咖啡','玩乐','拍照','唱片','当季']
+const tags=['胶片相机','时尚','新店','限定','购物','美食','咖啡','玩乐','拍照','唱片','当季']
 const urls=new Set()
 for(const p of PLACES){
  assert.match(p.id,/^[a-z][a-z0-9-]+$/)

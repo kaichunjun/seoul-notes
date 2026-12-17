@@ -32,7 +32,7 @@ const all=Object.values(AREAS), places=PLACES.filter(p=>p.area!=='仁川'&&(!p.e
 const areaHref=a=>'#area/'+a.key, placeHref=p=>'#place/'+p.id;
 const where=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const nav={home:'探索',plan:'首晚路线',picks:'吃喝购物',transit:'交通',airports:'双机场'};
-const cats={'全部':'grid','新店':'star','当季':'game','时尚':'shirt','限定':'tag','美食':'food','咖啡':'coffee','拍照':'camera','玩乐':'game','唱片':'record','购物':'bag'};
+const cats={'全部':'grid','胶片相机':'camera','新店':'star','当季':'game','时尚':'shirt','限定':'tag','美食':'food','咖啡':'coffee','拍照':'camera','玩乐':'game','唱片':'record','购物':'bag'};
 const routes=Object.keys(nav), key='seoul-notes-favorites-v1';
 let favorites=new Set(),slide=0,toastTimer,route='',part='',tag='全部',layout='grid';
 try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(s=>byId[s]||all.some(a=>s===a.key)))}catch{}
@@ -123,7 +123,7 @@ function area(){
  ${[...Object.values(areaNames)].includes(a.name)||a.name==="狎鸥亭"?go("查周边店铺名录","#catalog/"+(a.name==="狎鸥亭"?"dosan":a.key)):""}
  <div class="heading"><h2>沿途地点</h2><small>${filter(ps).length} 处</small></div>${chips(ps)}${list(filter(ps))}${go('继续探索','#home')}`
 }
-const photos={'gmp-jeonghee':'suje1','ally-camera':'yeonnam4','turn-down':'yeonnam1','hyundai-seoul':'ys5','manmade-dosan':'coat3','juunj-dosan':'coat3','sinoon-dosan':'coat1','dunst':'coat1','madhappy':'coat1','gwangjang':'noo1','bongchu-rodeo':'foodchicken2','donsubaek':'bab2','seongsu-gamja':'dine2','parc-hannam':'bowl4','jopok':'hot3','bbobbai':'hot3','on-dosan':'dos1','wiggle-dosan':'dos3','dosan-butcher':'food1','gmp-deogin':'bowl4','gate-light':'gwang3','gate-market':'gwang5','lantern':'lantern1','skate':'ice3','palace':'palace5','ddp':'ddp2','ddp-light':'exact2','myeong-kyoja':'myeong2','starfield':'exact3','leeum':'han2','jeju-grill':'ding3','seoul-mochi':'st2','semoca':'skyr1','granhand-gahoe':'skyr9','gyeongui-forest':'y3','musinsa-hongdae':'hg4','beauty-hongdae':'hdn1','haus-nowhere':'ss4','seoullo':'night1','nike-seoul':'me1'}
+const photos={'gmp-jeonghee':'suje1','ally-camera':'vtca1','hyosung-camera':'vtfm2','turn-down':'yeonnam1','hyundai-seoul':'ys5','manmade-dosan':'coat3','juunj-dosan':'coat3','sinoon-dosan':'coat1','dunst':'coat1','madhappy':'coat1','gwangjang':'noo1','bongchu-rodeo':'foodchicken2','donsubaek':'bab2','seongsu-gamja':'dine2','parc-hannam':'bowl4','jopok':'hot3','bbobbai':'hot3','on-dosan':'dos1','wiggle-dosan':'dos3','dosan-butcher':'food1','gmp-deogin':'bowl4','gate-light':'gwang3','gate-market':'gwang5','lantern':'lantern1','skate':'ice3','palace':'palace5','ddp':'ddp2','ddp-light':'exact2','myeong-kyoja':'myeong2','starfield':'exact3','leeum':'han2','jeju-grill':'ding3','seoul-mochi':'st2','semoca':'skyr1','granhand-gahoe':'skyr9','gyeongui-forest':'y3','musinsa-hongdae':'hg4','beauty-hongdae':'hdn1','haus-nowhere':'ss4','seoullo':'night1','nike-seoul':'me1'}
 function place(){
  const p=byId[part];if(!p)return missing()
 
@@ -133,7 +133,7 @@ function place(){
  <div class="detail"><figure><button data-photo="${photo}" aria-label="放大照片">${img(photo,false)}</button><figcaption>配图 · ${IMAGES[photo][0]} ${ext('署名',IMAGES[photo][3])}</figcaption></figure>
  <div><div class="heading detailtitle"><h1>${esc(p.name)}</h1>${heart(p.id)}</div>
  <button class="copy" data-copy="${p.id}"><span lang="ko">${esc(p.ko)}</span>${ic('copy',16)} 复制韩文</button>${badges(p)}
- ${report(p)}<p>${esc(p.desc)}</p><p class="advice">${esc(p.tip)}</p>
+ ${filmContact(p)}${report(p)}<p>${esc(p.desc)}</p><p class="advice">${esc(p.tip)}</p>
  <div class="spec">${ic('pin')}${esc(p.spot)}</div><div class="spec">${ic('clock')}${esc(p.hours)}</div>
  <div class="actions">${ext('Naver 地图',where(p.ko),'primary')}${ext('看现场照片','https://search.naver.com/search.naver?where=image&query='+encodeURIComponent(p.ko+' '+a.ko),'secondary')}</div>
  <small>地图按韩文检索，请核对分店与楼层。图片搜索可能含旧照。</small>
@@ -213,7 +213,7 @@ function search(){
  $('.searchbox').innerHTML=`<div class="input">${ic('search')}<input type="search" aria-label="搜索关键词" placeholder="搜街区、店名、韩文或品类" autofocus><button id="close" aria-label="关闭">${ic('close')}</button></div><div id="matches"></div>`
  const input=$('.input input')
  function match(){
-  const v=input.value.trim().toLowerCase().normalize('NFKC').replace(/亚欧亭|狎欧亭|鸭鸥亭|鸭欧亭/,'狎鸥亭').replace('新浦机场','金浦')
+  const v=input.value.trim().toLowerCase().normalize('NFKC').replace('胶卷相机','胶片相机').replace(/亚欧亭|狎欧亭|鸭鸥亭|鸭欧亭/,'狎鸥亭').replace('新浦机场','金浦')
   const result= (type,url,x,y)=>`<a href="${url}"><small>${type}</small><div>${esc(x)}<span lang="ko">${esc(y)}</span></div>${ic('next',16)}</a>`
   const hit=a=>a.join(' ').toLowerCase().normalize('NFKC').includes(v)
   const links=all.filter(a=>v?hit([a.name,a.ko,a.key,a.hook,a.district,a.name==='金浦'?'金浦机场 GMP':a.name==='仁川'?'仁川机场 ICN':'']):['狎鸥亭','弘大','圣水','金浦'].includes(a.name)).map(a=>result('区域',areaHref(a),a.name,a.ko))
@@ -229,6 +229,7 @@ function render(){
   if(['16','17'].includes(a[2]))arrival=Number(a[2])
   if(['20','30','45'].includes(a[3]))hotelMins=Number(a[3])
   if(['T1','T2'].includes(a[4]))icn=a[4]
+  if(['work','sat','sun'].includes(a[5]))filmDay=a[5]
  }
  try{tag=decodeURIComponent(a[2]||'全部')}catch{tag='全部'}
  if(!Object.hasOwn(cats,tag))tag='全部'

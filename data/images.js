@@ -470,5 +470,45 @@ window.IMAGES={
   "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Sujebi-01.jpg",
   "https://creativecommons.org/licenses/by/2.0",
   "Korean.cuisine-Sujebi-01.jpg"
+ ],
+ "vtca1": [
+  "蔡司 Super Ikonta · 德国折叠相机示意",
+  "Photo MF",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Zeiss_Ikon_Super_Ikonta.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Zeiss Ikon Super Ikonta.jpg"
+ ],
+ "vtexa3": [
+  "德国 Exa 1a · 经典腰平取景器示意",
+  "FlanellKamerasFilm",
+  "CC0",
+  "https://commons.wikimedia.org/wiki/File:Ihagee_Exa_1a_analog_camera_with_carl_zeiss_jena_50mm_lens.jpg",
+  "https://creativecommons.org/publicdomain/zero/1.0/",
+  "Ihagee Exa 1a analog camera with carl zeiss jena 50mm lens.jpg"
+ ],
+ "vtfm2": [
+  "尼康 FM2 · 35mm 机械单反示意",
+  "Gaurav Dhwaj Khadka",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Nikon_FM2_camera.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Nikon FM2 camera.jpg"
+ ],
+ "vths1": [
+  "哈苏 500CM · 6×6 中画幅系统示意",
+  "sshjs930",
+  "Public domain",
+  "https://commons.wikimedia.org/wiki/File:Hasselblad_500CM,_12_June_2010.jpg",
+  "",
+  "Hasselblad 500CM, 12 June 2010.jpg"
+ ],
+ "vtga1": [
+  "京义·中央线加佐站 · 1 号口旧照",
+  "LERK",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:Korail-K315-Gajwa-station-entrance-1-20191021-104842.jpg",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "Korail-K315-Gajwa-station-entrance-1-20191021-104842.jpg"
  ]
 };
