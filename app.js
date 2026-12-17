@@ -37,7 +37,7 @@ const routes=Object.keys(nav), key='seoul-notes-favorites-v1';
 let favorites=new Set(),slide=0,toastTimer,route='',part='',tag='全部',layout='grid';
 try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(s=>byId[s]||all.some(a=>s===a.key)))}catch{}
 const hero=[
- ['skyr4','首尔漫游','仁川落地，金浦放行李。去岛山逛旗舰店，或在弘大吃晚饭。','对比五条路线','#plan','首尔 · 日落时分'],
+ ['skyr4','首尔漫游','仁川落地，金浦放行李。只逛狎鸥亭，吃完晚饭回酒店。','看狎鸥亭路线','#plan','首尔 · 日落时分'],
  ['se5','逛遍圣水','从延武场街出发，找一间澡堂香氛店，再试首尔新款。','探索圣水','#area/seongsu','圣水 · 延武场街'],
  ['an1','北村慢行','从安国的工艺馆走进韩屋巷，在日落前留出一杯茶的时间。','看看安国','#area/anguk','安国 · 北村韩屋村'],
  ['hdn1','弘大入夜','先选衣服和鞋，再拐进唱片店，最后吃一碗热汤饭。','走进弘大','#area/hongdae','弘大 · 夜街']
@@ -68,7 +68,7 @@ function showHero(){
  const [photo,title,desc,cta,url,label]=hero[slide]
  $('#hero').innerHTML=`${img(photo,false)}<div class="hero-cover"></div>
  <div class="herotext"><div class="eyebrow"><i></i> SEOUL, KR <span>／</span> <time id="time">${seoulTime()}</time> KST</div>
- <h1>${title}${slide===0?plane:''}</h1><p>${slide===0?desc.replace('去岛山逛旗舰店，或在弘大吃晚饭。','<span>去岛山逛旗舰店，或在弘大吃晚饭。</span>'):desc}</p><a class="primary" href="${url}">${cta} ${ic('arrow',19)}</a></div>
+ <h1>${title}${slide===0?plane:''}</h1><p>${slide===0?desc.replace('只逛狎鸥亭，吃完晚饭回酒店。','<span>只逛狎鸥亭，吃完晚饭回酒店。</span>'):desc}</p><a class="primary" href="${url}">${cta} ${ic('arrow',19)}</a></div>
  <div class="hero-nav"><span>${ic('pin',16)}${label}</span><button data-slide="-1" aria-label="上一张">${ic('prev',18)}</button><button data-slide="1" aria-label="下一张">${ic('next',18)}</button></div>
  <div class="pages">${hero.map((_,i)=>`<button aria-label="第 ${i+1} 张" data-index="${i}" class="${i===slide?'on':''}"></button>`).join('')}</div>`
 }
@@ -123,7 +123,7 @@ function area(){
  ${[...Object.values(areaNames)].includes(a.name)||a.name==="狎鸥亭"?go("查周边店铺名录","#catalog/"+(a.name==="狎鸥亭"?"dosan":a.key)):""}
  <div class="heading"><h2>沿途地点</h2><small>${filter(ps).length} 处</small></div>${chips(ps)}${list(filter(ps))}${go('继续探索','#home')}`
 }
-const photos={'gmp-jeonghee':'suje1','ally-camera':'vtca1','hyosung-camera':'vtfm2','turn-down':'yeonnam1','hyundai-seoul':'ys5','manmade-dosan':'coat3','juunj-dosan':'coat3','sinoon-dosan':'coat1','dunst':'coat1','madhappy':'coat1','gwangjang':'noo1','bongchu-rodeo':'foodchicken2','donsubaek':'bab2','seongsu-gamja':'dine2','parc-hannam':'bowl4','jopok':'hot3','bbobbai':'hot3','on-dosan':'dos1','wiggle-dosan':'dos3','dosan-butcher':'food1','gmp-deogin':'bowl4','gate-light':'gwang3','gate-market':'gwang5','lantern':'lantern1','skate':'ice3','palace':'palace5','ddp':'ddp2','ddp-light':'exact2','myeong-kyoja':'myeong2','starfield':'exact3','leeum':'han2','jeju-grill':'ding3','seoul-mochi':'st2','semoca':'skyr1','granhand-gahoe':'skyr9','gyeongui-forest':'y3','musinsa-hongdae':'hg4','beauty-hongdae':'hdn1','haus-nowhere':'ss4','seoullo':'night1','nike-seoul':'me1'}
+const photos={'boseung-rodeo':'bab2','humanmade-dosan':'coat1','worksout-dosan':'coat3','gmp-jeonghee':'suje1','ally-camera':'vtca1','hyosung-camera':'vtfm2','turn-down':'yeonnam1','hyundai-seoul':'ys5','manmade-dosan':'coat3','juunj-dosan':'coat3','sinoon-dosan':'coat1','dunst':'coat1','madhappy':'coat1','gwangjang':'noo1','bongchu-rodeo':'foodchicken2','donsubaek':'bab2','seongsu-gamja':'dine2','parc-hannam':'bowl4','jopok':'hot3','bbobbai':'hot3','on-dosan':'dos1','wiggle-dosan':'dos3','dosan-butcher':'food1','gmp-deogin':'bowl4','gate-light':'gwang3','gate-market':'gwang5','lantern':'lantern1','skate':'ice3','palace':'palace5','ddp':'ddp2','ddp-light':'exact2','myeong-kyoja':'myeong2','starfield':'exact3','leeum':'han2','jeju-grill':'ding3','seoul-mochi':'st2','semoca':'skyr1','granhand-gahoe':'skyr9','gyeongui-forest':'y3','musinsa-hongdae':'hg4','beauty-hongdae':'hdn1','haus-nowhere':'ss4','seoullo':'night1','nike-seoul':'me1'}
 function place(){
  const p=byId[part];if(!p)return missing()
 
@@ -133,7 +133,7 @@ function place(){
  <div class="detail"><figure><button data-photo="${photo}" aria-label="放大照片">${img(photo,false)}</button><figcaption>配图 · ${IMAGES[photo][0]} ${ext('署名',IMAGES[photo][3])}</figcaption></figure>
  <div><div class="heading detailtitle"><h1>${esc(p.name)}</h1>${heart(p.id)}</div>
  <button class="copy" data-copy="${p.id}"><span lang="ko">${esc(p.ko)}</span>${ic('copy',16)} 复制韩文</button>${badges(p)}
- ${filmContact(p)}${report(p)}<p>${esc(p.desc)}</p><p class="advice">${esc(p.tip)}</p>
+ ${p.area==='狎鸥亭'?go('回到狎鸥亭行程',planHref('dosan')):''}${filmContact(p)}${report(p)}<p>${esc(p.desc)}</p><p class="advice">${esc(p.tip)}</p>
  <div class="spec">${ic('pin')}${esc(p.spot)}</div><div class="spec">${ic('clock')}${esc(p.hours)}</div>
  <div class="actions">${ext('Naver 地图',where(p.ko),'primary')}${ext('看现场照片','https://search.naver.com/search.naver?where=image&query='+encodeURIComponent(p.ko+' '+a.ko),'secondary')}</div>
  <small>地图按韩文检索，请核对分店与楼层。图片搜索可能含旧照。</small>

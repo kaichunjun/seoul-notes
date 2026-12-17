@@ -34,3 +34,212 @@ Object.assign(window.NOTES, {
   "london-dosan": {"cn":"伦敦贝果博物馆岛山店","biz":"韩国烘焙品牌，以复古英式店装、松软有嚼劲的贝果和多种奶酪抹酱出名。","kind":"顾客反馈","good":"顾客喜欢新鲜贝果配奶酪和热汤，多人提到外带通常比堂食快。","caution":"有人远程取号仍等了 30–40 分钟才进店外带，还有人认为长等后不一定值得。","way":"狎鸥亭罗德奥站 5 口约 455 米，到 언주로168길 33。","order":"原味 ₩3,800，番茄香草、芝麻、洋葱口味各约 ₩4,700，抹酱另计。","refs":[["DiningCode 分店评价","https://www.diningcode.com/profile.php?rid=CXs4Fzz5hGpj"],["Tabling 食客与菜单","https://www.tabling.co.kr/place/677cd15866de5f069887bd5b"]],"score":"DiningCode 4.3／5 · 81 人"},
   "tiki-dosan": {"cn":"提基屋鲫鱼饼体验店","biz":"首尔体验式甜品店，把鲫鱼饼、核桃糕等街头小吃做成动手课程。","kind":"编辑判断","good":"想拍制作过程，这里能从选馅拍到开模，比只拍成品多几个细节。","caution":"Klook 页面有不同体验和分店，评价数很少，不能当成这家店的总评分。19 点后不安排。","way":"依首尔旅游局，从狎鸥亭罗德奥站 5 口走约 465 米到 언주로170길 26-3 五楼。","order":"先问能否做鲫鱼饼 붕어빵，按实际场次和人数查价。","refs":[["首尔旅游局","https://korean.visitseoul.net/restaurants/TikiRoom/KOP2ckakp"],["Klook 体验说明","https://www.klook.com/en-US/activity/183758-korean-snack-bungeoppang-making-experience-in-seoul/"]]}
 });
+
+// Apgujeong Rodeo · one evening
+window.PLACES.push(...[
+  {
+    "id": "worksout-dosan",
+    "area": "狎鸥亭",
+    "name": "WORKSOUT 狎鸥亭",
+    "ko": "웍스아웃 압구정점",
+    "tags": [
+      "购物",
+      "时尚"
+    ],
+    "spot": "강남구 선릉로157길 20-4",
+    "hours": "周一至六 12:00–20:30，周日 12:00–20:00",
+    "desc": "从岛山逛回罗德奥站，最适合留在晚餐前的多品牌买手店。先看鞋墙、帽子和配件，不用分散跑几家街牌。",
+    "tip": "想问联名鞋库存，韩国当地拨 02-541-0840。",
+    "sources": [
+      [
+        "官网门店实拍与时间",
+        "https://www.worksout.co.kr/store"
+      ],
+      [
+        "韩国发售报道 · 12 月 17 日",
+        "https://www.luck-d.com/agit/news/3960"
+      ]
+    ]
+  },
+  {
+    "id": "humanmade-dosan",
+    "area": "狎鸥亭",
+    "name": "HUMAN MADE 狎鸥亭",
+    "ko": "휴먼메이드 압구정",
+    "tags": [
+      "购物",
+      "时尚",
+      "限定",
+      "拍照"
+    ],
+    "spot": "강남구 선릉로157길 20-8",
+    "hours": "11:00–20:00",
+    "desc": "2025 年 11 月开业的独栋门店。和 WORKSOUT、晚餐在同一条小街，到得晚仍可少走一段路。",
+    "tip": "进门前先看是否限流，排队就改去同街买手店。",
+    "sources": [
+      [
+        "品牌门店一览",
+        "https://www.humanmade.jp/ko/dealers.html"
+      ],
+      [
+        "限定系列与实景",
+        "https://www.humanmade.jp/ko/news/human-made-apgujeong-2025-november.html"
+      ]
+    ]
+  },
+  {
+    "id": "kream-dosan",
+    "area": "狎鸥亭",
+    "name": "KREAM 岛山旗舰店",
+    "ko": "크림 도산 요새",
+    "tags": [
+      "时尚",
+      "购物",
+      "拍照"
+    ],
+    "spot": "강남구 언주로168길 24 · YOSAE DOSAN 2F",
+    "hours": "周一至四 11:00–20:00，周五至日 11:00–21:00",
+    "desc": "2025 年 10 月开业的球鞋和潮流选品空间，和昂跑、扭扭花同街。",
+    "tip": "按二楼的店铺时间安排行程。门店电话 02-462-1025。",
+    "sources": [
+      [
+        "KREAM 门店与实拍",
+        "https://kream.co.kr/about/store/dosan"
+      ],
+      [
+        "品牌社媒发布",
+        "https://www.instagram.com/kream.co.kr/reel/Dg7OK_JNzqA/"
+      ]
+    ]
+  },
+  {
+    "id": "damsot-rodeo",
+    "area": "狎鸥亭",
+    "name": "담솥 · 狎鸥亭釜饭",
+    "ko": "담솥 압구정점",
+    "tags": [
+      "美食"
+    ],
+    "spot": "강남구 선릉로155길 13 · 1F",
+    "hours": "周一至五晚 17:00–21:30，20:45 截单。周六 19:45 截单，周日休息",
+    "desc": "每人点一锅，适合不想分炖鸡、又想慢慢吃一顿热饭的晚上。",
+    "tip": "19:40 有空位再进，先问出餐时间。周六晚不放进主线。",
+    "sources": [
+      [
+        "分店营业表与菜单",
+        "https://www.diningcode.com/profile.php?rid=SB3DOR3mIYSU"
+      ]
+    ]
+  },
+  {
+    "id": "boseung-rodeo",
+    "area": "狎鸥亭",
+    "name": "宝胜会馆 · 罗德奥站店",
+    "ko": "보승회관 압구정로데오역점",
+    "tags": [
+      "美食"
+    ],
+    "spot": "강남구 언주로172길 53 · 1F",
+    "hours": "DiningCode 列全天营业，未核到单独晚间截单时间",
+    "desc": "一人一碗猪肉汤饭，最适合逛到偏晚、想尽快吃完坐车的一餐。",
+    "tip": "先确认有座、能否尽快出餐。与弘大分店分开核对。",
+    "sources": [
+      [
+        "餐厅分店与菜单",
+        "https://www.diningcode.com/profile.php?rid=EGD1zS6FyEr1"
+      ]
+    ]
+  }
+])
+Object.assign(window.NOTES,{
+  "worksout-dosan": {
+    "cn": "沃克斯奥特（音译）· 潮流买手店",
+    "biz": "韩国选货店，集合滑板、街头服饰和运动鞋。",
+    "kind": "顾客反馈",
+    "score": "Gangnam Finds 转录 Naver · 4.55／5 · 369 条",
+    "good": "该分店有较多访客打分。此行选它主要因为能在等晚饭前集中挑鞋和配饰，官网门店页有多张内部照片。",
+    "caution": "转录页没有足够的逐条评论来判断店员服务。联名为发售消息，不能据此确认晚间还有尺码。",
+    "order": "2026 年 12 月 17 日中午的发售消息提到 Vans 范斯 × Lil Uzi Vert。看粉色侧条 Old Skool 36 LX、织物鞋面 Authentic 44 LX。",
+    "way": "认 20-4，凤雏炖鸡在同街 20-5 二楼。",
+    "refs": [
+      [
+        "分店评分快照",
+        "https://gangnamfinds.com/ko/place/wokseuaut-apgujeongjeom"
+      ],
+      [
+        "SIBNA 发售时间",
+        "https://sibna.kr/today/post/5714-%EA%B5%AD%EB%82%B4-%EB%A7%A4%EC%9E%A5-%EB%B0%98%EC%8A%A4-%EB%A6%B4-%EC%9A%B0%EC%A7%80-%EB%B2%84%ED%8A%B8-%EC%96%B4%EC%84%BC%ED%8B%B1-44-%EC%98%AC%EB%93%9C%EC%8A%A4%EC%BF%A8-36-%EC%9B%8D%EC%8A%A4%EC%95%84%EC%9B%83"
+      ]
+    ]
+  },
+  "humanmade-dosan": {
+    "cn": "人类制造（直译）",
+    "biz": "日本设计师 NIGO 的复古街头品牌，有工装、图案卫衣和小配件。",
+    "kind": "编辑判断",
+    "good": "夜里从门口拍独栋房子透出来的灯光。逛店时找动物图案和刺绣细节。",
+    "caution": "开业时发售过 6 款门店限定，未核到今天的余货和足够分店评论。",
+    "order": "先问狎鸥亭图案的卡套或卫衣。限量飞行夹克只当设计参考。",
+    "way": "5 号口方向，先到 20-8，再去 20-4。",
+    "refs": [
+      [
+        "品牌英文发布",
+        "https://www.humanmade.jp/en/news/human-made-apgujeong-2025-november.html"
+      ]
+    ]
+  },
+  "kream-dosan": {
+    "cn": "克里姆潮流选品店（音译）",
+    "biz": "韩国球鞋及潮流交易平台的实体旗舰店，可以看带查验吊牌的商品。",
+    "kind": "编辑判断",
+    "good": "适合对照一双鞋的材质、配色和现场价，也能沿街比较 30 号昂跑的运动鞋。",
+    "caution": "活动转录提到 2026 年 12 月下旬店内节日活动至 12 月 31 日，优惠资格和礼品数量需到店核实。未取得足量门店评价。",
+    "order": "先确认验货吊牌、券能否用及退换条件。不要按平台成交价预估门店价格。",
+    "way": "언주로168길 24，认 YOSAE DOSAN，进二楼。",
+    "refs": [
+      [
+        "活动转录 · 条款以现场为准",
+        "https://www.pixnoy.com/zh-hant/post/6713692133182422444673/"
+      ]
+    ]
+  },
+  "damsot-rodeo": {
+    "cn": "潭釜（音译）狎鸥亭店",
+    "biz": "韩国现煮锅饭，常见选择有茄子肉酱和五花肉。",
+    "kind": "顾客反馈",
+    "score": "DiningCode 3.8／5 · 8 人",
+    "good": "食客喜欢茄子的软糯口感和锅底的锅巴。",
+    "caution": "有顾客觉得肉酱焦味偏重、口味咸。现煮需要时间，赶车时改汤饭。",
+    "order": "가지솥밥 茄子肉酱釜饭 ₩13,000，삼겹솥밥 五花肉釜饭 ₩15,000。",
+    "way": "往罗德奥站 5 号口方向的 선릉로155길 13，电话 0507-1458-7302。",
+    "refs": [
+      [
+        "Tabling 食客反馈",
+        "https://www.tabling.co.kr/place/67a19c53fb544fef682bfbe4"
+      ],
+      [
+        "DiningCode 分店评价",
+        "https://www.diningcode.com/profile.php?rid=SB3DOR3mIYSU"
+      ]
+    ]
+  },
+  "boseung-rodeo": {
+    "cn": "宝胜会馆狎鸥亭罗德奥站店",
+    "biz": "韩国汤饭连锁，主营猪肉汤饭、血肠和白切肉。",
+    "kind": "顾客反馈",
+    "score": "DiningCode 4.5／5 · 3 人",
+    "good": "顾客喜欢浓郁的汤底，也有人特意回来吃猪颈肉。",
+    "caution": "打分样本只有 3 人。怕油可以选普通白切肉汤饭，避免点综合内脏。",
+    "order": "수육국밥 普通猪肉汤饭 ₩11,000，항정수육국밥 猪颈肉汤饭 ₩13,000。",
+    "way": "找 언주로172길 53 一楼，往罗德奥站 5 号口走。",
+    "refs": [
+      [
+        "分店记录",
+        "https://gangnamfinds.com/ko/place/boseunghoegwan-apgujeongrodeoyeokjeom"
+      ],
+      [
+        "DiningCode 顾客评价",
+        "https://www.diningcode.com/profile.php?rid=EGD1zS6FyEr1"
+      ]
+    ]
+  }
+})

@@ -27,9 +27,9 @@
 
 ## 首晚攻略和门店核查
 
-- [17 点到酒店 · 五条路线](https://kaichunjun.github.io/seoul-notes/#plan/all/17/30) · [岛山旗舰店](https://kaichunjun.github.io/seoul-notes/#plan/dosan/17/30) · [17 点到酒店 · 弘大](https://kaichunjun.github.io/seoul-notes/#plan/hongdae/17/30) · [步行逛金浦](https://kaichunjun.github.io/seoul-notes/#plan/gmp) · [地铁买票](https://kaichunjun.github.io/seoul-notes/#tickets)。
+- [其他路线存档](https://kaichunjun.github.io/seoul-notes/#plan/all/17/30) · [岛山旗舰店](https://kaichunjun.github.io/seoul-notes/#plan/dosan/17/30) · [17 点到酒店 · 弘大](https://kaichunjun.github.io/seoul-notes/#plan/hongdae/17/30) · [步行逛金浦](https://kaichunjun.github.io/seoul-notes/#plan/gmp) · [地铁买票](https://kaichunjun.github.io/seoul-notes/#tickets)。
 - [吃喝](https://kaichunjun.github.io/seoul-notes/#picks/food) · [购物](https://kaichunjun.github.io/seoul-notes/#picks/buy) · [限定](https://kaichunjun.github.io/seoul-notes/#picks/limit) · [名录](https://kaichunjun.github.io/seoul-notes/#catalog/gmp)。
-- 2026 年 12 月 17 日版收录首尔和金浦精选 118 条，含顾客反馈 72、实访报道 13、媒体报道 2、社群反馈 3、编辑判断 28。59 条有平台分数和样本说明。精选地点及补充说明共引用 294 个不同链接。部分限期活动会在过期后从列表隐藏。旧版仁川十条保留数据及详情旧链接，行程、搜索与街区索引不再推荐停留。
+- 2026 年 12 月 17 日版收录首尔和金浦精选 123 条，含顾客反馈 75、实访报道 13、媒体报道 2、社群反馈 3、编辑判断 30。62 条有平台分数和样本说明。精选地点及补充说明共引用 308 个不同链接。部分限期活动会在过期后从列表隐藏。旧版仁川十条保留数据及详情旧链接，行程、搜索与街区索引不再推荐停留。
 - 地点补充保存在 [岛山](data/dosan.js)、[金浦](data/gimpo.js)、[首尔西部等](data/mapo.js)、[其余商圈](data/city.js)、[补充核对](data/more.js)。每个新地点还要以相同 id 添加一条 window.NOTES，至少写 cn 中文名或店型、biz 主营、kind 信息来源类型、good 看点、caution 注意事项、refs 来源数组。可补 score 分数和样本、way 到店走法、order 点单或购买建议。未经核实的分店不能借用品牌或其他分店评分。
 - [金浦楼层名录](data/gmp-index.js) 按门牌原名、楼层、类别、来源、中文译名或店型以及主营六列维护。目录来自两份公开整理，商户和服务设施分列，不代表每一家当天营业。先核对标题、地址、分店、楼层，再查用餐时段和截单，最后对照顾客评论与品牌资料。
 - [visit.js](visit.js) 负责购票、晚间路线、精选及名录。行程链接依次为路线、到店小时、办入住和进站分钟、仁川航站楼、星期分组。所有操作在本地运行，导航至外部地图后依照相应服务的隐私规则。
@@ -50,6 +50,10 @@
 
 ### 17 点到金浦酒店
 
-[对比五条路线](https://kaichunjun.github.io/seoul-notes/#plan) 默认按 17:00 到酒店、30 分钟入住及步行估算。可切换为 16:00 或更改准备时间。星期未定时不假设店铺必开。弘大、岛山、金浦分别适合夜逛、旗舰店和室内购物。南大门买机和城山洞看展分开排，周六、周日和周一二都会重算。出站到店时间和回酒店时间是预算，韩国节假日、店休和航司要求需当天再查。
+[对比五条路线](https://kaichunjun.github.io/seoul-notes/#plan/all) 默认按 17:00 到酒店、30 分钟入住及步行估算。可切换为 16:00 或更改准备时间。星期未定时不假设店铺必开。弘大、岛山、金浦分别适合夜逛、旗舰店和室内购物。南大门买机和城山洞看展分开排，周六、周日和周一二都会重算。出站到店时间和回酒店时间是预算，韩国节假日、店休和航司要求需当天再查。
 
 [工作日和休息日班次](https://www.airportrailroad.com/train/normal/info/050/0) 根据 2026 年 12 月 17 日检索的常规表，给进站预留至少四分钟后展示两个候选。航站楼选择仅影响入境交通说明。
+
+### 金浦出发，只去狎鸥亭
+
+[首晚默认行程](https://kaichunjun.github.io/seoul-notes/#plan/dosan/17/30) 为 HAUS 岛山、可选的 WORKSOUT 和罗德奥分店炖鸡。同区可换成[同街少走路](https://kaichunjun.github.io/seoul-notes/#plan/street/17/30)或[球鞋与新店](https://kaichunjun.github.io/seoul-notes/#plan/season/17/30)。19:40 吃饭，20:30 返程。按参观、餐食、步行和换乘预算估算，未预约或下单。班次见 visit.js 的 dosanTime、dosanSteps 及 dosanRail。购物分组的小插画为原创商品类别示意，街区及菜式配图见署名页。限期活动按首尔日期移出推荐。

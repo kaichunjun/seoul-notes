@@ -3,8 +3,8 @@ const flights=[['乐天城市酒店 · 日夜通道','https://app.lottehotel.com
 const farePages=[['韩国旅游发展局 · 购卡','https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663'],['机场铁路 · 票价表','https://www.airportrailroad.com/train/normal/fare'],['单程卡图解','https://www.airportrailroad.com/train/normal/ticket']]
 const directoryRefs=[['金浦乐天 · 商户表','https://maisondetalents.com/guide/store/lotte-gimpo-airport/brands'],['金浦乐天 · 服务设施','https://www.icn-info.co.kr/gimpo/facilities/lotte-mall'],['韩国公共数据 · 商圈名录','https://www.data.go.kr/data/15083033/fileData.do']]
 const itineraries=[
- ['dosan','狎鸥亭','岛山旗舰店','suin3','换乘 1 次','55–70','昂跑、眼镜与香氛','第一选择，留出一小时试穿。','用约半小时看一栋楼，先挑最想逛的楼层。'],
- ['hongdae','弘大','弘大夜逛','hg1','机场铁路直达','20–30','韩牌、夜街与晚餐','想买衣服又想拍夜街，选这条。','这时进城最轻松，晚餐也从容。'],
+ ['dosan','狎鸥亭','岛山旗舰店','suin3','换乘 1 次','55–70','昂跑、眼镜与香氛','留出一小时试穿。','用约半小时看一栋楼，先挑最想逛的楼层。'],
+ ['hongdae','弘大','弘大夜逛','hg1','机场铁路直达','20–30','韩牌、夜街与晚餐','衣服与街头摄影。','这时进城最轻松，晚餐也从容。'],
  ['gmp','金浦','金浦乐天','gm1','地下通道','5–15','百货、韩餐与书店','下雨或不想赶车，留在金浦。','晚到、累了都适合，吃完就能回。']
 ]
 let arrival=17, hotelMins=30, icn='T1', picked='food', zoneName='岛山'
@@ -24,14 +24,6 @@ function group(type,options,current,label){
 }
 const timeSwitch=()=>group('arrival',[[16,'16:00'],[17,'17:00']],arrival,'到金浦酒店的时间')
 const areaFor=k=>itineraries.find(a=>a[0]===k)||itineraries[0]
-function shortcuts(){return `<div class="quick">${[['tickets','train','地铁怎么买票'],['picks','food','吃什么 · 买什么'],['catalog','grid','查店铺名录']].map(([h,i,t])=>`<a href="#${h}">${ic(i,18)} ${t} ${ic('next',15)}</a>`).join('')}</div>`}
-function front(){
- return `<section class="front"><div class="heading"><h2>今晚去哪儿</h2><div class="arrival"><small>到金浦酒店</small>${timeSwitch()}</div></div>
- <div class="choices">${(arrival===17?[itineraries[1],itineraries[0],itineraries[2]]:itineraries).map(([k,a,t,p,r,m,d,b,c],i)=>`<a href="${planHref(k)}" class="choice"><div class="visual">${img(p)}<span>0${i+1}　${r}</span></div>
- <h3>${t} ${ic('arrow',19)}</h3><small>从金浦机场站约 ${m} 分钟</small><p>${arrival===16?b:c}</p></a>`).join('')}</div>
- <a class="compare-link" href="${planHref('all')}">按星期对比五条路线和回酒店时间 ${ic('arrow',18)}</a>
- ${filmBanner()}${shortcuts()}</section>`
-}
 function nextDay(){
  return `<section class="tomorrow"><div class="heading"><h2>次日 08:00 · 金浦国际线</h2></div>
  <p>建议 <b>06:00 前到国际航站楼</b>，预留两小时。实际开柜、托运行李截止和登机时间以承运航司通知为准。若航司要求更早，整体前移。</p>
@@ -55,7 +47,7 @@ function tickets(){
  <div class="say"><small>给便利店店员看 · 一张卡充一万五</small><strong lang="ko">티머니 카드 한 장 주세요.<br>만 오천 원 충전해 주세요.</strong><span>请给我一张 T-money 卡，充值 15,000 韩元。</span></div>
  <div class="heading"><h2>${icn} 到金浦 · 成人一人</h2></div>
  <div class="price"><div>刷交通卡<strong>₩${t?'4,950':'4,350'}</strong>直接从余额扣</div><div>单次票实付<strong>₩${t?'5,550':'4,950'}</strong>含可退押金 ₩500</div><div>退押金后票价<strong>₩${t?'5,050':'4,450'}</strong>比刷卡多 ₩100</div></div>
- <p class="lead">例如再坐金浦 ⇄ 弘大，每程刷卡 ₩1,650。三程合计刷卡 ₩${t?'8,250':'7,650'}，另算购卡费。三次单程票退押后共 ₩${t?'8,550':'7,950'}。</p>
+ <p class="lead">放好行李再进站。去程单程票选 <b>압구정로데오 · 狎鸥亭罗德奥 K212</b>，返程选 <b>김포공항 · 金浦机场</b>，各买一次。宣靖陵站内换乘不用再买。金额看售票机，别选 3 号线的狎鸥亭站。</p>
  ${shots(['gmst1','tik1','ar1'])}
  <div class="signs"><div><b>일반열차</b><span>All Stop Train</span>坐这班 · 金浦停靠</div><div><b>직통열차</b><span>Express Train</span>跳过 · 不停金浦</div></div>
  <div class="heading"><h2>过闸以后认这几个词</h2></div>
@@ -65,7 +57,7 @@ function tickets(){
 function step([time,title,body]){return `<article><time>${time}</time><div><h3>${title}</h3><p>${body}</p></div></article>`}
 function localRoutes(){
  const linksTo=(s)=>s.split(' ').map(x=>short(x,cnOf(byId[x]))).join(' → ')
- return `<div class="heading"><h2>岛山的三条小街</h2></div>
+ return `<div class="cross">${go('今晚的旗舰店与晚餐',planHref('dosan'))}${go('同街少走路',planHref('street'))}</div><div class="heading"><h2>岛山的三条小街</h2></div>
  <p class="lead">从狎鸥亭罗德奥站 5 号口出发，挑一条走。数字是门牌号。想拍建筑就走第一条，想试眼镜就走第三条。</p>
  <div class="lanes">${[
   ['선릉로153길','35　37　38','manmade-dosan supreme-dosan lv-dosan','韩国设计师男装、纽约滑板街牌和路易威登图书馆外墙。先拍 38 号外立面，再问 Seoul Grey 尺码，35 号可逛到约 20:30。'],
@@ -74,20 +66,10 @@ function localRoutes(){
  ].map(([name,num,ids,copy])=>`<article><small lang="ko">${name}　${num}</small><h3>${linksTo(ids)}</h3><p>${copy}</p>${ext('在地图找这条街',where('서울 강남구 '+name),'maplink')}</article>`).join('')}</div>`
 }
 function sequence(k){
- const late=arrival===17
  const base=arrival*60+hotelMins
- const wrap=late?Math.min(180,20*60+30-base):215
  const time=(n)=>tt(base+n)
  const items=[[tt(arrival*60),'金浦酒店 · 办入住','放好行李，存下酒店韩文名和地址。'+(k==='gmp'?'问前台怎么走到乐天商场。':'到金浦机场站，以下从进站候车算起。')]]
- if(k==='dosan'){
-  items.push([time(0),'金浦机场站 → 宣靖陵','认 <b>9 号线 급행</b>，往中央报勋医院 중앙보훈병원 方向。坐到 <b>선정릉</b>，别看成 선릉。普通车会多停，若坐普通车按导航重算。'],
-  [time(50)+' 左右','站内转黄色水仁·盆唐线','认 <b>수인분당선</b>，朝江南区厅、往十里 왕십리 方向。经过江南区厅 강남구청，第 2 站到 <b>狎鸥亭罗德奥 압구정로데오</b>。找 K212 的 5 号口，别跑去 3 号线狎鸥亭。'],
-  [time(70),'5 号口 → 岛山街区','出站后再走 10–15 分钟。按 70 分钟到站预算，实际以急行和换乘等待为准。'],
-  [time(85),late?'先看一栋复合旗舰':'先试跑鞋，再拍彩色杂货店',late?`按地图步行到 ${short('haus-dosan','HAUS 岛山')}，2F 试光学镜框，3F 看墨镜，4F 闻香氛。时间只够选一两层，B1 甜品排队就跳过。`:`先试 ${short('on-dosan','昂跑 On')} 的跑鞋和外套，过到 31 号 ${short('wiggle-dosan','扭扭花')} 拍彩色陈列。只对眼镜感兴趣就换成 ${short('haus-dosan','HAUS 岛山')}。`],
-  [time(late?wrap-60:155),'往车站走，吃一锅安东炖鸡',`走去餐厅留 10–15 分钟。${short('bongchu-rodeo','凤雏炖鸡')} 在 2F，小锅约 ₩27,000。周日按 20:20 截单提前入座。若需等位超过 10 分钟，改吃快餐或回金浦，别临时加烤肉。`],
-  [time(wrap),'从餐厅返程','回 K212，水仁·盆唐线往江南区厅方向坐两站到宣靖陵，在站内转 9 号线往金浦机场 김포공항。优先选停靠金浦的急行，核对列车终点。'],
-  [time(wrap+90),'预计回到酒店','回程给步行、等车、换乘和末段共留 90 分钟。若 19:30 才到岛山，保留一家店，晚餐改简餐。'])
- }else if(k==='hongdae'){
+ if(k==='hongdae'){
   items.push([time(0),'机场铁路普通车 · 往首尔站','从 김포공항 坐 공항철도 普通车。若终点标数字媒体城，下一班再上。经过麻谷渡口、数字媒体城，第 3 站弘大入口 홍대입구。车上约 14–15 分钟，成人卡 ₩1,650。'],
   [time(30),'杨花路 · 帽子和韩牌',`先走 8 号口。杨花路 176 号 ${short('emis-hongdae','艾米斯')} 试帽，164 号 ${short('musinsa-hongdae','武神社服饰集合店')} 试夹克。想翻唱片，${filmDay==='sun'&&arrival===17?'今天 18:00 关门，直接跳过。':short('gimbab','紫菜包饭唱片行')+' 要放在晚饭前，周日 18:00 关，周一至四 17:30–18:00 暂停。'}`],
   [time(90),'先吃饭，控制等位',`8 号口附近 ${short('donsubaek','豚水白')} 点一碗 ₩9,000 汤饭。想吃烤肉则往 9 号口那侧走，${short('jeju-grill','济州特别家')} 两人分 500 克，若排队直接吃汤饭。`],
@@ -106,24 +88,23 @@ function sequence(k){
  return items
 }
 function mainPlan(k){
- const [,a,t,p,r,m,d]=areaFor(k), seq=sequence(k),ap=k==='dosan',hh=k==='hongdae'
+ const [,a,t,p,r,m,d]=areaFor(k), seq=sequence(k),hh=k==='hongdae'
  const dest=AREAS[a]
- view.innerHTML=`${back()}${cover(p,'ICN　→　GMP　/　ONE NIGHT','首晚路线','今晚只逛一片，明早从金浦出发。')}
+ view.innerHTML=`${back()}${cover(p,'ICN　→　GMP　/　ONE NIGHT','首晚路线','保留行程 · 明早从金浦出发。')}
  ${travelSettings(k)}
- <div class="it-summary"><small>${a}　/　${r}　·　${m} 分钟</small><h2>${ap&&arrival===17?'HAUS 岛山 · 眼镜与香氛':d}</h2>
- <p>${ap&&arrival===17&&hotelMins===45?'约 19:10 才到店，建议改弘大。坚持去岛山就只选 HAUS。':areaFor(k)[arrival===16?7:8]} <span class="rt">约 <b>${seq.at(-1)[0]}</b> 回酒店</span></p></div>
+ <div class="it-summary"><small>${a}　/　${r}　·　${m} 分钟</small><h2>${d}</h2>
+ <p>${areaFor(k)[arrival===16?7:8]} <span class="rt">约 <b>${seq.at(-1)[0]}</b> 回酒店</span></p></div>
  <p class="hint">全程为韩国时间。站到出口用时含候车，时刻是行程预算。周五晚、节假日及下雪多留 15 分钟。若预计 22:00 后才回酒店，先删最后一家店，或改弘大、金浦。</p>
  ${fromIncheon()}
  <div class="heading"><h2>${t} · 来回走法</h2></div>
  ${hh?trainHints():''}
- ${rail(ap?['金浦机场 9','宣靖陵 换线','江南区厅','罗德奥 K212','5 号口']:hh?['金浦机场','麻谷渡口','数字媒体城','弘大入口','8 / 9 号口']:['金浦机场站','롯데몰','百货 GF','购物中心 GF','MF 书店'])}
- ${shots(ap?['nine5','sele3','suin3']:hh?['hotong6','hotong1','hg1']:['gm1','gmst6','bowl4'])}
+ ${rail(hh?['金浦机场','麻谷渡口','数字媒体城','弘大入口','8 / 9 号口']:['金浦机场站','롯데몰','百货 GF','购物中心 GF','MF 书店'])}
+ ${shots(hh?['hotong6','hotong1','hg1']:['gm1','gmst6','bowl4'])}
  <div class="steps">${seq.map(step).join('')}</div>
  <div class="cross">${go('沿途怎么拍','#picks/photo')}${go('看 2026 新店','#picks/recent')}${go('查限定款','#picks/limit')}</div>
- ${note('打车判断',ap?'17–19 时跨城容易堵，默认 9 号线急行。返程若太挤，先看地图实时车程，加上等车仍能省 15 分钟再打车。':hh?'机场铁路直达，往返优先坐车。逛完提着多袋东西、多人同行或下雪时，比较叫车等待和到店总时间。':'走地下通道不受路堵影响。酒店若在机场外又有大件行李，叫车直接填酒店韩文地址。')}
- ${ap?localRoutes():''}
+ ${note('打车判断',hh?'机场铁路直达，往返优先坐车。逛完提着多袋东西、多人同行或下雪时，比较叫车等待和到店总时间。':'走地下通道不受路堵影响。酒店若在机场外又有大件行李，叫车直接填酒店韩文地址。')}
  <div class="actions"><a class="primary" href="${areaHref(dest)}">看${a}全部精选 ${ic('arrow',18)}</a><a class="secondary" href="#catalog/${k}">查店铺名录</a></div>
- ${nextDay()}${links([...railRefs.slice(0,2),...metroRefs.slice(0,2),...(ap?[['首尔市 · 罗德奥 5 号口','https://english.visitseoul.net/shopping/GentleMonsterHausDosan/ENPozt8oi'],['HAUS 岛山楼层','https://www.nudake.com/kr/ko/cs/faq/teahouse'],['凤雏截单','https://www.diningcode.com/profile.php?rid=6888b1kicrYp']]:hh?[['唱片行营业','https://www.gimbabrecords.com/shopinfo/faq.html']]:[['乐天通道','https://app.lottehotel.com/gimpo-city/ko/about/location']])])}${go('查分区高峰与地铁','#transit')}`
+ ${nextDay()}${links([...railRefs.slice(0,2),...metroRefs.slice(0,2)])}`
  $('#hotel').onchange=e=>{hotelMins=Number(e.target.value);plan()}
 }
 const highlights={
@@ -266,12 +247,13 @@ function trainHints(){
  const b=filmDay==='any'?`平日 ${times(wd)}，休息日 ${times(we)}`:onWeekend()?`休息日 ${times(we)}`:`平日 ${times(wd)}`
  return `<div class="train-tip"><b>${ic('train',18)} ${tt(dep)} 到金浦机场站，参考这两班</b><p>${b}。预留至少 4 分钟进站，选终点首尔站 서울역 的普通车。班次按官方常规表筛选，韩国节假日及临时调整看站台屏幕。</p>${links(arexTable)}</div>`
 }
-function travelSettings(k){
+function travelSettings(k,light=false){
  return `<div class="heading"><h2>到金浦酒店</h2>${timeSwitch()}</div>
  <div class="setup"><label>入住、放行李和步行 <select id="hotel">${[20,30,45].map(m=>`<option value="${m}" ${m===hotelMins?'selected':''}>${m} 分钟</option>`).join('')}</select></label>
  <span>约 ${tt(arrival*60+hotelMins)} 到车站或商场入口</span></div>
  <div class="dow"><small>当天</small>${group('filmday',dayChoices,filmDay,'出行日')}</div>
- <div class="chooser">${group('night',Object.entries(routeNames),k,'比较或查看路线')}</div>`
+ ${light?'':`<div class="chooser">${group('night',Object.entries(routeNames),k,'比较或查看路线')}</div>
+ <a class="easy-return" href="${planHref('dosan')}">${ic('back',16)} 回到狎鸥亭晚间路线</a>`}`
 }
 function cameraFit(id){
  const dep=arrival*60+hotelMins
@@ -290,10 +272,10 @@ function optionsForTonight(){
  const base=arrival*60+hotelMins
  const h=cameraFit('film'),a=cameraFit('ally')
  const routes=[
- ['hongdae','弘大 · 逛店吃饭','hg1','首选',tt(base+30),tt(base+245),'机场铁路直达，韩牌、汤饭、鞋店和夜街都在步行范围。','不换乘'],
- ['dosan','狎鸥亭 · 岛山旗舰','suin3',base>1050?'偏赶':'看旗舰店',tt(base+85),sequence('dosan').at(-1)[0],arrival===17?('主逛 HAUS 岛山，'+sequence('dosan')[5][0]+' 离店吃炖鸡。别把三条街都排进去。'):'昂跑与扭扭花同街，眼镜和香氛可改选 HAUS 岛山。','换乘 1 次'],
- ['gmp','金浦 · 乐天商场','gm1','最省力',tt(base+15),tt(base+220),'先去早关门的百货，吃贞熙，再看韩牌基础款、摄影书和唱片。','步行'],
- ['ally','城山洞 → 弘大','vtca1',a.verdict,a.range,'21:00',a.fit?'艾莉相机有 500 多台展藏。周三至日先看老机，再去弘大吃饭。':a.tip,'看收藏'],
+ ['dosan','狎鸥亭 · 岛山旗舰','suin3','当前行程',dosanTime().range,'21:55–22:15','先到 HAUS 岛山，在餐厅同街逛 WORKSOUT，19:40 吃凤雏安东炖鸡。','换乘 1 次'],
+ ['hongdae','弘大 · 加逛鞋店','hg1','备选' ,tt(base+30),tt(base+245),'机场铁路直达，韩牌、汤饭、鞋店和夜街都在步行范围。','不换乘'],
+ ['gmp','金浦 · 百货与商场','gm1','最省力',tt(base+15),tt(base+220),'先去早关门的百货，吃贞熙，再看韩牌基础款、摄影书和唱片。','步行'],
+ ['ally','城山洞 → 弘大','vtca1',a.verdict,a.range,'21:05–21:15',a.fit?'艾莉相机有 500 多台展藏。周三至日先看老机，再去弘大吃饭。':a.tip,'看收藏'],
  ['film','南大门 → 明洞','vtfm2',h.verdict,h.range,'21:15',h.fit?(h.conditional&&arrival===17?'只建议工作日确认现货后去。周六 18:00 即关，周日休息。':h.tip):h.tip,'买机身']
  ]
  return routes.map(([id,name,pic,badge,reach,home,desc,label],i)=>{
@@ -302,18 +284,19 @@ function optionsForTonight(){
  }).join('')
 }
 function comparePlan(){
- return `${back()}${cover('hg1','GMP　/　ONE NIGHT','首晚怎么选','想逛得从容就选弘大，想试眼镜和香氛就去岛山。')}
+ return `${back()}${cover('hg1','GMP　/　ONE NIGHT','首晚怎么选','本次只逛狎鸥亭，其余路线保留备查。')}
  ${travelSettings('all')}
- <p class="hint">以下是五条备选，一晚选一条。相机路线看星期，未指定时分别列出可去的日子。时间含候车、步行和回酒店的估算，未包含排长队。韩国节假日需另核营业。</p>
+ <p class="hint">以下是不同街区的备选走法。一晚选一条。相机路线看星期，未指定时分别列出可去的日子。时间含候车、步行和回酒店的估算，未包含排长队。韩国节假日需另核营业。</p>
  <div class="option-list">${optionsForTonight()}</div>
  ${note('为什么不把岛山和弘大串起来','从岛山回弘大要再换乘，留给试穿、晚餐和休息的时间都变短。若过了 18:00 还没进站，优先选弘大或金浦。')}
  ${fromIncheon()}${nextDay()}${go('查高峰时段与打车','#transit')}`
 }
 function plan(){
- const k=Object.hasOwn(routeNames,part)?part:'all'
+ const k=Object.hasOwn(routeNames,part)||dosanThemes.some(t=>t[0]===part)?part:'dosan'
  const stamp=planHref(k)
  history.replaceState({visited:true},'',stamp);previousHash=stamp
- if(k==='all')view.innerHTML=comparePlan()
+ if(dosanThemes.some(t=>t[0]===k))view.innerHTML=dosanEvening(k)
+ else if(k==='all')view.innerHTML=comparePlan()
  else if(['film','ally'].includes(k))filmPlan(k)
  else mainPlan(k)
  $('#hotel').onchange=e=>{hotelMins=Number(e.target.value);plan()}
@@ -335,10 +318,10 @@ function filmPlan(id){
  [range,'加佐站 → 城山洞 103 室',`从 2 号口方向出站，地图搜 성암로 28，找 ${short('ally-camera','艾莉相机')} 103 室，105 室是冲扫。若预计晚于 18:25 才到，直接改弘大。`],
  ['18:50','回加佐站 → 弘大入口','进地下站台，找经弘大入口 홍대입구、往龙山方向的车，坐一站。地面往首尔站的支线不经过弘大。'],
  ['19:15','弘大 · 先吃再逛',`8 号口附近吃 ${short('donsubaek','豚水白汤饭')}，有余量再去杨花路 164 号的 ${short('musinsa-hongdae','MUSINSA')}。`],
- ['20:15','从弘大入口回金浦','机场铁路普通车往仁川机场或黔岩，第三站到金浦机场。预计 21:00 左右回酒店。']
+ ['20:15','从弘大入口回金浦','机场铁路普通车往仁川机场或黔岩，第三站到金浦机场。预留到站台的步行时间，参考 20:37、20:43，约 21:05–21:15 回酒店。']
  ]
- const timing=fit?`预计 ${range} 到店。${tip} <span class="rt">约 <b>${buy?'21:15':'21:00'}</b> 回酒店</span>`:tip
- view.innerHTML=`${back('#plan','路线对比')}${cover(buy?'vtfm2':'vtca1','FILM　/　SEOUL',buy?'南大门买相机':'城山洞看收藏',buy?'晓星看实机，晚饭去明洞。':'艾莉看老相机，回弘大吃饭。')}
+ const timing=fit?`预计 ${range} 到店。${tip} <span class="rt">约 <b>${buy?'21:15':'21:05–21:15'}</b> 回酒店</span>`:tip
+ view.innerHTML=`${back(planHref('all'),'路线对比')}${cover(buy?'vtfm2':'vtca1','FILM　/　SEOUL',buy?'南大门买相机':'城山洞看收藏',buy?'晓星看实机，晚饭去明洞。':'艾莉看老相机，回弘大吃饭。')}
  ${travelSettings(id)}
  <div class="it-summary"><small>${buy?'晓星相机 · 南大门':'艾莉相机 · 加佐站'}</small><h2>${verdict}</h2><p>${timing}</p></div>
  <div class="actions"><a href="${placeHref(shop)}" class="primary">看店铺与评价 ${ic('arrow',17)}</a><a class="secondary" href="tel:${buy?'02-752-9599':'1666-0136'}">致电 ${buy?'02-752-9599':'1666-0136'}</a></div>
@@ -353,4 +336,174 @@ function filmPlan(id){
  <p class="hint">相机照片均为机型示意。店铺详情有地址、韩文名和实拍链接，营业以当天为准。</p>
  <div class="say"><small>请前台帮忙电话确认</small><strong lang="ko">${buy?'오늘 매장에서 35mm나 중형 필름카메라를 직접 보고 테스트해 볼 수 있나요?':'오늘 오후 6시쯤 예약 없이 쇼룸을 구경할 수 있나요?'}</strong><span>${buy?'今天能在店里看实物、试一下 35mm 或中画幅胶片相机吗？':'今天傍晚六点左右，可以不用预约参观展厅吗？'}</span></div>
  ${fromIncheon()}${nextDay()}${links([...shop.sources.slice(0,3),metroRefs[0],...(!buy?[['加佐站 · 站台与支线','https://seore.org/w/가좌역'],['同楼商铺 · 出口指引','https://www.deardreamer.co.kr/93/?idx=219']]:[])])}`
+}
+
+// The evening has one destination. All three shopping choices end at the same dinner stop.
+const dosanRail=[
+ ['金浦机场 · 9 号线急行','https://makka.co.kr/subway/line9/express/902'],
+ ['宣靖陵 · 9 号线急行','https://makka.co.kr/subway/line9/express/927'],
+ ['宣靖陵 · 水仁盆唐线','https://statnorth.kr/transport/subway/MTRKRK1K214'],
+ ['罗德奥 · 水仁盆唐线','https://statnorth.kr/transport/subway/MTRKRK1K212']
+]
+const dosanNews=[
+ ['HAUS 中文楼层说明','https://www.gentlemonster.com/kr/zh-CN/customercare'],
+ ['预约智能眼镜体验','https://www.gentlemonster.com/kr/en/intelligent-eyewear/book-a-demo'],
+ ['官方发售说明','https://www.gentlemonster.com/kr/en/customercare-intelligent-eyewear'],
+ ['NUDAKE 岛山菜单','https://www.nudake.com/kr/ko/store?name=dosan'],
+ ['Russell 活动日期','https://digitalfashion.kr/ko/view.php?id=20261208-fdafcf'],
+ ['LV 首尔配色报道','https://www.hankyung.com/article/202609093673g'],
+ ['Denim Tears 已结束','https://www.thewklyn.com/schedule/?bmode=view&category=&idx=175660642&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board']
+]
+const dosanThemes=[
+ ['dosan','旗舰体验','综合首选','HAUS 岛山','眼镜与香氛','specs'],
+ ['street','潮牌买手店','最少走路','人类制造','同街两家','jacket'],
+ ['season','球鞋新店','当季选品','KREAM','跑鞋与潮鞋','runner']
+]
+function dosanArt(icon){
+ const art={
+  specs:['#eaccb4',`<g transform="rotate(-12 100 70)">
+   <path d="M22 62L120 29Q135 26 148 39M176 62L73 25Q60 21 47 35" fill="none" stroke="#573a2f" stroke-width="6"/>
+   <path fill="#211d18" d="M12 56Q45 48 86 55Q100 58 113 55Q152 48 188 56L187 69C176 70 184 101 154 106Q115 111 109 80C106 65 94 65 91 80Q85 111 46 106C16 101 24 70 13 69Z"/>
+   <path fill="#704736" d="M29 64Q58 58 84 64C83 94 71 102 45 97Q31 96 29 64M171 64Q142 58 116 64C117 94 129 102 155 97Q169 96 171 64"/>
+   <path d="M37 70L60 67M124 70L147 67" stroke="#b59779" stroke-width="3"/><path d="M17 62h7m152 0h7" stroke="#eacb8e" stroke-width="2"/>
+   </g>`],
+  jacket:['#dddcd0',`<g stroke="#17211c" stroke-width="2" stroke-linejoin="round">
+   <path fill="#3f514b" d="M80 20L54 29 28 95 47 105 64 65 61 119 139 119 136 65 153 105 172 95 146 29 120 20Z"/>
+   <path fill="#e2b77d" d="M78 16L122 16 128 33 112 43 100 27 88 43 72 33Z"/>
+   <path d="M100 28V119M58 32L64 65M142 32L136 65M66 110H134M118 80L131 95M82 80L69 95" fill="none" stroke="#c6c7b6"/>
+   <path fill="#c3693e" d="M110 51H128V66L119 71 110 66Z"/></g>`],
+  runner:['#c5d6da',`<g transform="rotate(-7 100 70)" stroke="#243337" stroke-width="2.5" stroke-linejoin="round">
+   <path d="M15 82Q14 66 25 37Q38 49 55 48L78 30Q105 60 133 70Q153 77 177 80L185 96 22 99Z" fill="#fffdf3"/>
+   <path d="M21 49L47 75 35 91H18L16 74ZM101 86L131 69 153 75 135 91Z" fill="#7c969b"/>
+   <path d="M49 81L72 53 104 63 70 87Z" fill="#e17043"/>
+   <path d="M78 43L90 38M88 51L100 46M99 59L111 54M110 66L122 61"/>
+   <path d="M13 85Q50 77 95 87T185 86L187 98Q175 113 87 105H22Q9 101 13 85Z" fill="#f9eed6"/>
+   <path d="M29 94H44M57 94H72M86 96H101M115 98H130M144 98H159" stroke-width="6"/></g>`]
+ }
+ const [bg,shapes]=art[icon]
+ return `<svg viewBox="0 0 200 140" style="background:${bg}" aria-hidden="true">${shapes}</svg>`
+}
+function dosanTime(){
+ const base=arrival*60+hotelMins
+ // Minutes from 16:00. Weekdays and holidays are separate in the station data.
+ const upcoming=a=>a.map(m=>960+m).filter(t=>t>=base+4).slice(0,2).map(tt).join('、')
+ const wd=upcoming([27,34,41,48,54,61,68,75,82,89,95,102,109,116])
+ const we=upcoming([24,35,46,57,68,79,90,101,112,123])
+ const train=filmDay==='any'?`周中 ${wd}，周末及假日 ${we}`:onWeekend()?`周末 ${we}`:`平日 ${wd}`
+ const first=base+(onWeekend()?80:70)
+ return {base,train,first,range:tt(first)+'–'+tt(first+15),late:first>=18*60+55}
+}
+function front(){
+ const {base,range,late}=dosanTime()
+ const picks=[
+  ['haus-dosan','HAUS 岛山','旗舰店','specs','试镜框、闻香氛，看一楼装置。','约 '+range+' 到店'],
+  ['worksout-dosan','WORKSOUT','潮牌买手店','runner','专看鞋和配件，离晚餐只差一个门牌号。',late?'晚到直接跳过':'19:25 有余量再进'],
+  ['bongchu-rodeo','凤雏安东炖鸡','同街晚餐','','去骨小锅配宽粉，吃完直接回金浦。','19:40 入座 · 20:30 返程']
+ ]
+ return `<section class="front"><div class="heading"><h2>只逛狎鸥亭</h2><div class="arrival"><small>到金浦酒店</small>${timeSwitch()}</div></div>
+ <div class="choices">${picks.map(([id,name,label,art,desc,hint],i)=>`<a class="choice" href="#place/${id}"><div class="visual">${art?dosanArt(art):img('foodchicken2')}<span>0${i+1}　${label} · 示意</span></div><h3>${name} ${ic('arrow',19)}</h3><small>${hint}</small><p>${desc}</p></a>`).join('')}</div>
+ <a class="compare-link" href="${planHref('dosan')}">${tt(base)} 进站 · 看狎鸥亭路线和晚餐 ${ic('arrow',18)}</a>
+ <div class="quick">${[['tickets','train','怎么买车票'],['area/apgujeong','bag','狎鸥亭商店'],['catalog/dosan','grid','周边名录']].map(([h,i,t])=>`<a href="#${h}">${ic(i,18)} ${t} ${ic('next',15)}</a>`).join('')}</div></section>`
+}
+const dosanMap=id=>ext('导航',where(byId[id].ko),'nav-step')
+function dosanSteps(k,info){
+ const {base,train,first,range,late}=info
+ const street=k==='street',season=k==='season'
+ const steps=[
+  [tt(arrival*60),'到金浦酒店，轻装出门',`留 ${hotelMins} 分钟办入住、放行李、走到金浦机场站。存下酒店韩文名和地址，问前台清晨去国际楼的走法。`],
+  [tt(base),'金浦机场 902 · 找 9 号线急行',`先买好票。看 <b>급행</b>，往中央报勋医院 중앙보훈병원。${train} 可参考，没赶上就等下一班。车上约 40 分钟，坐到 <b>宣靖陵 선정릉</b>，别下在 선릉。<a class="inline" href="#tickets">怎么买票</a>`],
+  [tt(base+50),'宣靖陵 927 → K214 · 站内换乘','跟黄色 <b>수인분당선</b> 水仁·盆唐线走，往十里 왕십리 方向。先过江南区厅 강남구청，第 2 站到 <b>狎鸥亭罗德奥 압구정로데오 K212</b>。走 5 号口，出站再留 10–15 分钟。']
+ ]
+ if(arrival===16)steps.push([tt(first),'早到多出的时间，先坐一会儿',`预计 ${range} 抵达。先在附近喝杯热饮，或给喜欢的店多留些试穿时间，18:40 再接下面的安排。`])
+ const start=arrival===16?'18:40':tt(first)
+ const eta=arrival===16?'':`约 ${range} 到店。`
+ if(street){
+  steps.push([start,'20-8 · HUMAN MADE 人类制造',`${eta}只走 선릉로157길 这一带。在 ${short('humanmade-dosan','日系复古街牌独栋店')} 看刺绣工装、动物图案卫衣和小卡套。门口限流别等。${dosanMap('humanmade-dosan')}`])
+  if(!late)steps.push(['19:10','20-4 · WORKSOUT 慢慢试鞋',`走到同街 ${short('worksout-dosan','沃克斯奥特买手店')}。先看联名鞋，再选帽子或小配饰。两店都想试穿，给更喜欢的一家留足时间，19:35 去吃饭。${dosanMap('worksout-dosan')}`])
+ }else if(season){
+  steps.push([start,'24 号 · KREAM 岛山二楼',`${eta}到 언주로168길 的 ${short('kream-dosan','克里姆潮流选品店')}，先看联名球鞋和验货吊牌。合适再比价，当季活动见下方。${dosanMap('kream-dosan')}`])
+  if(!late)steps.push(['19:05','30 号 · On 昂跑',`走到同街 ${short('on-dosan','瑞士跑鞋新店')}，试一双适合日常走路的鞋。想拍彩色空间就换成 31 号 ${short('wiggle-dosan','扭扭花家居旗舰')}。选一家，19:25 开始往餐厅走。${dosanMap('on-dosan')}`])
+ }else{
+  steps.push([start,'先到 HAUS 岛山 · 只挑两层',`${eta}认 <b>압구정로46길 50</b>。${short('haus-dosan','HAUS NOWHERE DOSAN')} 一楼看装置，3F 试 Gentle Monster 太阳镜，4F 闻 TAMBURINS 香氛。想配眼镜就把 3F 换成 2F。${dosanMap('haus-dosan')}`])
+  if(!late)steps.push(['19:15','往餐厅方向走 · 有空再逛一店',`留 10–15 分钟走到 선릉로157길 20-4。19:25 或更早到，进 ${short('worksout-dosan','WORKSOUT 潮牌买手店')} 看鞋或帽子。19:35 前离店。时间不够就直奔 20-5。${dosanMap('worksout-dosan')}`])
+ }
+ if(late)steps.push(['19:25','出发去吃饭','今天进站较晚，省去第二家。若到第一家就已接近 19:25，只看门口装置或橱窗。'])
+ steps.push(['19:40','20-5 二楼 · 凤雏安东炖鸡',`给晚餐留 50 分钟。${short('bongchu-rodeo','凤雏罗德奥店')} 点去骨小锅 찜닭 순살 소，1–2 人 ₩29,000。酱汁拌宽粉，怕辣先问能否少辣。等位超过 10 分钟改汤饭。${dosanMap('bongchu-rodeo')}`],
+ ['20:30','吃完回金浦 · 不再加店',`回 5 号口，水仁·盆唐线往江南区厅坐两站到宣靖陵，换 9 号线 <b>김포공항행 급행</b>。${onWeekend()?'周末按站台显示等急行。':'工作日可看罗德奥 20:46、20:52 的车，换宣靖陵 21:01、21:12 急行。赶不上别跑。'}`],
+ ['22:00','预计回酒店，准备早班机','约 21:55–22:15 进酒店，按从金浦站再走 10–20 分钟估算。若住得远或改吃烤肉，可能更晚。回房先收行李。'])
+ return steps
+}
+
+function dinnerOptions(){
+ const restaurants=[
+  ['bongchu-rodeo','两人首选','凤雏安东炖鸡','19:40 有位就坐，去骨小锅加两碗饭约 ₩31,000。老客喜欢酱汁和粉条，也有人觉得偏辣、锅巴油。周一至六 22:20 截单，周日按 20:20。'],
+  ['boseung-rodeo','等位就换','宝胜会馆汤饭','一人一碗，普通猪肉 ₩11,000，猪颈肉 ₩13,000。食客喜欢浓汤，单碗比烤肉省时间。分店列全天营业，20:00 才到先问能否马上出餐。'],
+  ['damsot-rodeo','想吃锅巴','潭釜 · 茄子釜饭',onWeekend()?'周六 19:45 截单，周日休息。今晚建议从前两家选。':'茄子肉酱釜饭 ₩13,000，软糯配锅巴，也有人嫌咸。周中 20:45 截单，现场有位再点。周六 19:45 截单，周日休。']
+ ]
+ return `<section class="dinner"><div class="heading"><h2>逛完就近吃什么</h2></div>
+ <p>先看回站是否顺路、能否坐下吃够 50 分钟，再看分店评价。三家评分样本都不大，未查询到实时空位。</p>
+ <div class="lanes">${restaurants.map(([id,badge,name,desc])=>`<article><small>${badge}</small><h3>${short(id,name)}</h3><p>${desc}</p><small>${NOTES[id].score}</small><div class="cross">${go('看菜单和评价','#place/'+id)}${dosanMap(id)}</div></article>`).join('')}</div>
+ <p class="hint">特别想吃肉可看 ${short('dosan-butcher','岛山精肉总店')} 的济州五花。需留点火、烤肉和等位时间，想在 20:30 返程时不优先。韩一馆本店靠近另一座地铁站，今晚不绕过去。</p></section>`
+}
+function dosanEdit(){
+ const active=end=>today()<=end
+ const edit=[
+  ['最值得体验','智能眼镜 · 先看余位',`2026 年 12 月 10 日韩国发售。${short('haus-dosan','Gentle Monster 眼镜')} 与三星、谷歌合作，岛山有店员一对一带领的体验。预约页选 <b>HAUS NOWHERE DOSAN</b>。约到再去，体验占时就删掉买手店。`,[dosanNews[1],dosanNews[2],dosanNews[0]]],
+  ['近期联名','范斯 × Lil Uzi Vert',`韩国发售消息列 2026 年 12 月 17 日中午。${short('worksout-dosan','WORKSOUT')} 有粉色侧条 Old Skool 36 LX 与织物鞋面 Authentic 44 LX 的发售记录。多店发售，尺码与余货请先致电 <a href="tel:02-541-0840" class="inline">02-541-0840</a>。`,byId['worksout-dosan'].sources],
+  ['近期新店','昂跑 · 岛山运动旗舰',`2026 年 11 月下旬开业。${short('on-dosan','On 昂跑')} 一次看跑鞋、服装与山形陈列，和 ${short('kream-dosan','KREAM')} 同街。想试跑鞋就切换「球鞋新店」，别再绕回 HAUS。`,byId['on-dosan'].sources],
+  ['门店限定','先问库存，再决定去不去',`同街 ${short('humanmade-dosan','HUMAN MADE')} 2025 年开业时发售过 6 款店铺限定。2026 年 9 月报道的 ${short('madhappy','Madhappy 首尔卫衣')} 和 ${short('lv-dosan','路易威登 Seoul Grey 球鞋')} 也有首尔发售记录。可出示「이 매장 한정 상품 중에 지금 재고가 있는 게 있나요?」问现在还有哪些本店限定。`,[byId['humanmade-dosan'].sources[1],byId.madhappy.sources[1],dosanNews[5]]],
+  ['最顺路的甜品','NUDAKE · 进店前看队伍',`HAUS 地下 B1 是造型甜品店。PEAK SMALL 是墨鱼汁酥皮包抹茶奶油。官网把开心果慕斯和番茄果冻列为门店销售，未注明岛山独占。晚餐前只看陈列，售罄不等。`,[dosanNews[3]]]
+ ]
+ if(active('2026-12-31'))edit.splice(2,0,['至 12 月 31 日','KREAM 节日市集',`2026 年 12 月活动转载提到圣诞树、带查验吊牌商品的 5% 优惠券，满 ₩150,000 或按规则分享树的照片可扭蛋一次。不同转载的起始日期有差异，最终资格和剩余礼品看店内。周一至四二楼 20:00 关门。`,[...byId['kream-dosan'].sources,NOTES['kream-dosan'].refs[0]]])
+ if(active('2026-12-20'))edit.splice(3,0,['12 月 11–20 日','Kasina 岛山 · 复古运动衫',`韩国球鞋买手店卡西纳展出美国运动服品牌 Russell Athletic 韩国首个快闪，能看老图案与 SEASON 00 系列。最后入场时间未确认，单独感兴趣才替换主店。`,[dosanNews[4],['店址地图',where('카시나 도산')]]])
+ return `<div class="heading"><h2>岛山新店、联名与限定</h2></div>
+ <p class="hint">核对至 2026 年 12 月 17 日。以下是换店参考，当晚只走上面选的一组。发售日、折扣、活动与门店现货分开判断。</p>
+ <div class="season-grid">${edit.map(([x,y,z,refs])=>`<article><small>${x}</small><h3>${y}</h3><p>${z}</p>${links(refs)}</article>`).join('')}</div>
+ <p class="hint">已经错过的活动不列入行程。${ext('Denim Tears 韩国限定快闪',dosanNews[6][1])} 已于 2026 年 12 月 10 日结束。伦敦贝果岛山店通常 18:00 打烊，17:00 到金浦酒店赶不上。</p>`
+}
+function dosanEvening(k){
+ const info=dosanTime()
+ const {base,late}=info, street=k==='street',season=k==='season'
+ const quickStops=street?[['humanmade-dosan','人类制造'],['worksout-dosan','买手店']]:season?[['kream-dosan','KREAM'],['on-dosan','昂跑']]:[['haus-dosan','HAUS 岛山'],['worksout-dosan','买手店']]
+ if(late)quickStops.pop()
+ quickStops.push(['bongchu-rodeo','凤雏炖鸡'])
+ const heading=street?'人类制造 → WORKSOUT → 炖鸡':season?'KREAM → 昂跑 → 炖鸡':'HAUS 岛山 → WORKSOUT → 炖鸡'
+ const one=street?'人类制造':season?'KREAM':'HAUS 岛山'
+ const why=street?'只走一条小街。20-8 看日系工装，20-4 看鞋，最后去 20-5 二楼吃饭。':season?'先在 24 号看潮鞋，再到 30 号试跑鞋。19:25 前离店，往车站方向吃晚饭。':'先走到最远的旗舰店，回车站的路上再逛潮牌。第二家店与晚餐就在同一条街。'
+ return `<div class="evening">
+  <div class="evening-top">${back()}<a href="#area/apgujeong">狎鸥亭全部精选 ${ic('arrow',16)}</a></div>
+  <h1>狎鸥亭一晚</h1>
+  <p class="evening-intro">${arrival}:00 到金浦酒店，次日 08:00 金浦国际线。<b>选一组店</b>，逛完就在罗德奥站附近吃晚饭。</p>
+  <div class="evening-tabs" role="group" aria-label="在狎鸥亭选一组店">
+  ${dosanThemes.map(([id,name,badge,shop,product,icon])=>`<button type="button" data-night="${id}" aria-pressed="${k===id}">
+    <span class="tab-picture">${dosanArt(icon)}</span>
+    <span class="tab-text"><small>${badge}</small><strong>${name}</strong><span>${product}</span></span>
+  </button>`).join('')}
+  </div>
+  <details class="adjust"${$('.adjust')?.open?' open':''}>
+   <summary>${ic('clock',16)} ${tt(base)} 进站　·　${filmDay==='any'?'星期未定':dayChoices.find(d=>d[0]===filmDay)[1]}<span>调整时间</span></summary>
+   ${travelSettings(k,true)}
+  </details>
+  <div class="evening-body">
+   <div class="itinerary">
+    <div class="eyeline">单程换乘 1 次　／　19:40 晚餐　／　20:30 返程</div>
+    <h2>${late?one+' → 凤雏炖鸡':heading}</h2>
+    <p>${late?'出发较晚，只逛第一家。':why} <b>约 22:00 回酒店。</b></p>
+    <div class="rodeo-map" aria-label="按顺序打开 Naver 地图">${quickStops.map(([id,label])=>ext(label,where(byId[id].ko))).join('')}</div>
+    <div class="steps">${dosanSteps(k,info).map(step).join('')}</div>
+   </div>
+   <aside>
+    ${shots(['exact0','suin3','foodchicken2'])}
+    ${note('留足吃饭时间',`18:55 以后才到，专心逛${one}。${street?'若只想挑鞋，直接走到 20-4。':season?'别为打折多排队。':'想试智能眼镜，可先看 '+ext('岛山预约时段',dosanNews[1][1])+'。'} 19:25 前离店，20:00 才有时间吃就改 ${short('boseung-rodeo','宝胜会馆汤饭')}。`)}
+    ${note('什么时候打车',`17–19 时跨城优先坐急行。想少走路，到新论岘 신논현 前先看导航，叫车等待加到店车程明显少于 20 分钟再下车短打。回程若提着大包，比较直接打车回酒店或坐地铁的门到门时间。`)}
+    <div class="cross">${go('购票图解','#tickets')}${go('高峰与打车','#transit')}${go('查岛山名录','#catalog/dosan')}</div>
+   </aside>
+  </div>
+  <p class="hint">韩国当地时间。车次按 2026 年 12 月常规表，星期未定时到店和返程以工作日估算。实际候车、排队和往返酒店的步行时间以当天为准。</p>
+  ${dinnerOptions()}${dosanEdit()}
+  <details class="more-choices"><summary>换乘站照片与时刻表</summary>${shots(['nine5','sele3','suin3'])}${links(dosanRail)}</details>
+  <details class="more-choices inbound"${$('.inbound')?.open?' open':''}><summary>仁川落地 → 金浦酒店</summary>${fromIncheon()}</details>
+  ${nextDay()}
+  <div class="cross">${go('狎鸥亭精选与地图','#area/apgujeong')}${go('其他行程存档',planHref('all'))}</div>
+ </div>`
 }
